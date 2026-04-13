@@ -4,100 +4,181 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Developer → AI Engineer | 12-Week Roadmap by Varun Bhatt</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --coral: #FF6B6B; --coral-light: #FF8E8E; --coral-dark: #E85555;
-            --teal: #4ECDC4; --teal-light: #7EDDD6; --teal-dark: #3DBDB5;
-            --sunny: #FFE66D; --sunny-light: #FFF0A3;
-            --cream: #FFF9F5; --charcoal: #2D3436; --gray: #636E72;
-            --sand: #F5EDE8; --white: #FFFFFF;
-            --purple: #9b59b6; --blue: #3498db; --green: #27ae60;
-            --shadow-soft: 0 4px 20px rgba(0,0,0,0.06);
-            --shadow-medium: 0 8px 30px rgba(0,0,0,0.1);
-            --radius: 16px; --radius-sm: 8px; --radius-lg: 24px;
-            --sidebar-width: 260px;
+            /* ─── Premium SaaS — Indigo + Emerald on Lavender ─── */
+            --primary: #6366F1;
+            --primary-light: #818CF8;
+            --primary-dark: #4F46E5;
+            --primary-50: #F5F3FF;
+            --primary-100: #EBE9FE;
+            --primary-200: #E0E7FF;
+
+            --accent: #059669;
+            --accent-light: #10B981;
+            --accent-dark: #047857;
+            --accent-50: rgba(5,150,105,0.06);
+            --accent-100: rgba(5,150,105,0.12);
+
+            --amber: #D97706;
+            --amber-light: #F59E0B;
+            --amber-50: rgba(217,119,6,0.08);
+            --rose: #E11D48;
+            --rose-light: #F43F5E;
+            --rose-50: rgba(225,29,72,0.08);
+            --sky: #0284C7;
+            --sky-light: #0EA5E9;
+            --sky-50: rgba(2,132,199,0.08);
+
+            --bg: #F5F3FF;
+            --surface: #FFFFFF;
+            --surface-soft: #FAFAFE;
+            --text: #1E1B4B;
+            --text-secondary: #4C4870;
+            --text-muted: #8B89A6;
+            --border: #E0E7FF;
+            --border-strong: #C7D2FE;
+            --border-subtle: #EBE9FE;
+
+            --shadow-xs: 0 1px 2px rgba(99,102,241,0.04);
+            --shadow-sm: 0 2px 8px rgba(99,102,241,0.06), 0 1px 2px rgba(99,102,241,0.04);
+            --shadow-md: 0 4px 16px rgba(99,102,241,0.08), 0 2px 4px rgba(99,102,241,0.04);
+            --shadow-lg: 0 12px 32px rgba(99,102,241,0.12), 0 4px 8px rgba(99,102,241,0.06);
+            --shadow-glow: 0 0 0 1px var(--primary-200), 0 8px 24px rgba(99,102,241,0.12);
+
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+
+            --sidebar-width: 280px;
+            --content-max: 760px;
         }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; font-size: 16px; }
 
         body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            color: var(--charcoal); background: var(--cream);
-            line-height: 1.7; -webkit-font-smoothing: antialiased;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.65;
+            letter-spacing: -0.011em;
+            -webkit-font-smoothing: antialiased;
+            font-feature-settings: 'cv11', 'ss01', 'ss03';
         }
 
-        h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; font-weight: 800; line-height: 1.2; }
-        p { margin-bottom: 1em; color: var(--gray); }
-        a { color: var(--teal-dark); text-decoration: none; }
-        strong { color: var(--charcoal); }
+        h1, h2, h3, h4 {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--text);
+        }
+
+        p { margin-bottom: 1em; color: var(--text-secondary); }
+        a { color: var(--primary); text-decoration: none; transition: color 0.15s ease; }
+        a:hover { color: var(--primary-dark); }
+        strong { color: var(--text); font-weight: 600; }
+
+        /* ─── ICONS (Lucide stroke style) ─── */
+        .icon { width: 1em; height: 1em; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; stroke: currentColor; display: inline-block; vertical-align: -0.125em; }
 
         /* ═══════════════════════════════════════════════════
-           SIDEBAR NAVIGATION
+           SIDEBAR
            ═══════════════════════════════════════════════════ */
         .sidebar {
-            position: fixed; top: 0; left: 0; width: var(--sidebar-width);
-            height: 100vh; background: var(--white);
-            border-right: 1px solid var(--sand);
-            padding: 28px 0; overflow-y: auto; z-index: 100;
+            position: fixed; top: 0; left: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 32px 0;
+            overflow-y: auto;
+            z-index: 100;
             display: flex; flex-direction: column;
         }
 
         .sidebar-brand {
-            padding: 0 24px 20px; border-bottom: 1px solid var(--sand);
-            margin-bottom: 16px;
+            padding: 0 28px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-brand-mark {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 0.7rem; font-weight: 600; color: var(--primary);
+            text-transform: uppercase; letter-spacing: 0.08em;
+            padding: 4px 10px; background: var(--primary-100);
+            border-radius: 100px; margin-bottom: 12px;
         }
 
         .sidebar-brand h3 {
-            font-size: 1.1rem; color: var(--charcoal); margin-bottom: 2px;
+            font-size: 1.05rem; line-height: 1.3;
+            font-weight: 700; margin-bottom: 4px;
         }
-
-        .sidebar-brand h3 .coral { color: var(--coral); }
-        .sidebar-brand h3 .teal { color: var(--teal); }
 
         .sidebar-brand p {
-            font-size: 0.7rem; color: var(--gray); margin: 0;
+            font-size: 0.78rem; color: var(--text-muted); margin: 0;
         }
 
-        .sidebar-nav { flex: 1; padding: 0 12px; }
+        .sidebar-nav { flex: 1; padding: 0 16px; }
 
-        .nav-group { margin-bottom: 20px; }
+        .nav-group { margin-bottom: 24px; }
 
         .nav-group-label {
-            font-size: 0.62rem; font-weight: 700; color: var(--gray);
+            font-size: 0.65rem; font-weight: 600; color: var(--text-muted);
             text-transform: uppercase; letter-spacing: 0.1em;
-            padding: 0 12px; margin-bottom: 6px;
+            padding: 0 12px; margin-bottom: 8px;
         }
 
         .nav-link {
-            display: flex; align-items: center; gap: 10px;
-            padding: 8px 12px; border-radius: 10px;
-            font-size: 0.82rem; font-weight: 600; color: var(--gray);
-            transition: all 0.2s ease; cursor: pointer;
-            text-decoration: none;
+            display: flex; align-items: center; gap: 12px;
+            padding: 9px 12px; border-radius: 8px;
+            font-size: 0.875rem; font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.15s ease;
+            cursor: pointer; text-decoration: none;
         }
 
-        .nav-link:hover { background: var(--sand); color: var(--charcoal); }
+        .nav-link:hover {
+            background: var(--primary-100);
+            color: var(--primary-dark);
+        }
 
-        .nav-link.active { background: rgba(255,107,107,0.08); color: var(--coral-dark); }
+        .nav-link.active {
+            background: var(--primary-100);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
 
         .nav-dot {
-            width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+            width: 6px; height: 6px; border-radius: 50%;
+            background: currentColor; opacity: 0.5;
+            flex-shrink: 0;
         }
 
+        .nav-link.active .nav-dot { opacity: 1; }
+
         .sidebar-footer {
-            padding: 16px 24px; border-top: 1px solid var(--sand);
+            padding: 20px 28px;
+            border-top: 1px solid var(--border-subtle);
             margin-top: auto;
         }
 
         .sidebar-footer a {
-            display: block; font-size: 0.72rem; color: var(--gray);
-            margin-bottom: 4px;
+            display: flex; align-items: center; gap: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            transition: color 0.15s ease;
         }
 
-        .sidebar-footer a strong { font-weight: 700; }
+        .sidebar-footer a:hover { color: var(--text); }
+
+        .sidebar-footer a strong { color: var(--text-secondary); font-weight: 600; }
 
         /* ═══════════════════════════════════════════════════
            MAIN CONTENT
@@ -108,420 +189,946 @@
         }
 
         .content-wrapper {
-            max-width: 820px; margin: 0 auto;
-            padding: 0 3rem 4rem;
+            max-width: var(--content-max);
+            margin: 0 auto;
+            padding: 0 3rem 6rem;
         }
 
         /* ═══ HERO ═══ */
         .hero {
-            padding: 0; text-align: center;
-            position: relative; overflow: hidden;
             min-height: 100vh;
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0;
         }
 
         .hero::before {
-            content: ''; position: absolute; top: -40%; right: -20%;
-            width: 600px; height: 600px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(255,107,107,0.08) 0%, transparent 70%);
+            content: '';
+            position: absolute;
+            top: -30%; left: 50%;
+            transform: translateX(-50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(circle at center, rgba(99,102,241,0.12) 0%, transparent 60%);
+            pointer-events: none;
         }
 
-        .hero::after {
-            content: ''; position: absolute; bottom: -30%; left: -15%;
-            width: 500px; height: 500px; border-radius: 50%;
-            background: radial-gradient(circle, rgba(78,205,196,0.08) 0%, transparent 70%);
+        .hero > * { position: relative; z-index: 1; }
+
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.78rem; font-weight: 600;
+            color: var(--primary-dark);
+            letter-spacing: 0.02em;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-xs);
         }
 
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 6px 18px; border-radius: 999px;
-            font-size: 0.72rem; font-weight: 700;
-            background: linear-gradient(135deg, var(--coral), var(--coral-dark));
-            color: white; text-transform: uppercase; letter-spacing: 0.05em;
-            margin-bottom: 20px; position: relative; z-index: 1;
+        .hero-eyebrow::before {
+            content: ''; width: 6px; height: 6px;
+            border-radius: 50%; background: var(--accent);
+            box-shadow: 0 0 0 3px rgba(5,150,105,0.2);
         }
 
         .hero h1 {
-            font-size: clamp(2.2rem, 5vw, 3.2rem); margin-bottom: 12px;
-            position: relative; z-index: 1;
+            font-size: clamp(2.5rem, 6vw, 4.25rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+            max-width: 14ch;
         }
 
-        .hero h1 .coral { color: var(--coral); }
-        .hero h1 .teal { color: var(--teal); }
+        .hero h1 .arrow {
+            color: var(--primary);
+            font-weight: 400;
+            margin: 0 0.15em;
+        }
+
+        .hero h1 .accent { color: var(--accent); }
 
         .hero .lead {
-            font-size: clamp(1rem, 2.5vw, 1.15rem); color: var(--gray);
-            max-width: 560px; margin: 0 auto 2rem; line-height: 1.6;
-            position: relative; z-index: 1;
+            font-size: clamp(1.05rem, 2vw, 1.2rem);
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin: 0 auto 48px;
+            line-height: 1.6;
         }
 
         .hero-stats {
-            display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
-            position: relative; z-index: 1;
+            display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+            padding: 24px 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
         }
 
         .hero-stat { text-align: center; }
 
         .hero-stat-num {
-            font-family: 'Nunito', sans-serif; font-weight: 900;
-            font-size: 1.8rem; display: block; line-height: 1;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800; font-size: 1.75rem;
+            display: block; line-height: 1;
+            color: var(--text);
+            font-feature-settings: 'tnum';
+            margin-bottom: 6px;
         }
 
         .hero-stat-label {
-            font-size: 0.68rem; font-weight: 600; color: var(--gray);
-            text-transform: uppercase; letter-spacing: 0.04em; margin-top: 4px;
+            font-size: 0.7rem; font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.06em;
+        }
+
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 10px;
+            margin-top: 48px;
+            padding: 14px 28px;
+            background: var(--text);
+            color: white;
+            border-radius: 100px;
+            font-size: 0.95rem; font-weight: 600;
+            box-shadow: var(--shadow-md);
+            transition: all 0.2s ease;
+        }
+
+        .hero-cta:hover {
+            background: var(--primary-dark); color: white;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
         }
 
         /* ═══ SECTIONS ═══ */
         .section {
-            padding: 3rem 0 1rem;
-            border-top: 1px solid var(--sand);
+            padding: 5rem 0 1rem;
         }
 
-        .section:first-of-type { border-top: none; }
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase; letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
 
-        .section h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 6px; }
-        .section h2 .coral { color: var(--coral); }
-        .section h2 .teal { color: var(--teal); }
+        .section h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
 
         .section-lead {
-            font-size: 0.95rem; color: var(--gray); line-height: 1.6;
-            max-width: 580px; margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 580px;
+            margin-bottom: 2.5rem;
         }
 
-        h3 { font-size: 1.15rem; margin-top: 2rem; margin-bottom: 0.6rem; }
-
-        /* ═══ SECTION CARD ═══ */
-        .section-card {
-            background: var(--white); border-radius: var(--radius-lg);
-            padding: 1.8rem 2rem; box-shadow: var(--shadow-soft); margin-bottom: 1.2rem;
+        h3 {
+            font-size: 1.15rem; font-weight: 600;
+            margin-top: 2.5rem; margin-bottom: 1rem;
+            letter-spacing: -0.02em;
         }
 
-        /* ═══ PHASE CARDS ═══ */
+        /* ═══ TIMELINE ═══ */
+        .timeline {
+            position: relative;
+            max-width: 760px;
+            margin: 2rem auto 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%; top: 24px; bottom: 24px;
+            width: 2px;
+            background: linear-gradient(180deg,
+                var(--primary) 0%,
+                var(--accent) 33%,
+                var(--amber) 66%,
+                var(--rose) 100%);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            opacity: 0.3;
+        }
+
+        .timeline-row {
+            display: flex; align-items: flex-start;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .timeline-row.left .timeline-card-wrap { flex: 1; padding-right: 3rem; text-align: right; display: flex; justify-content: flex-end; }
+        .timeline-row.left .timeline-spacer { flex: 1; }
+
+        .timeline-row.right .timeline-spacer { flex: 1; }
+        .timeline-row.right .timeline-card-wrap { flex: 1; padding-left: 3rem; }
+
+        .timeline-node {
+            width: 44px;
+            display: flex; justify-content: center;
+            position: relative; z-index: 2; flex-shrink: 0;
+        }
+
+        .timeline-node-dot {
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 3px solid currentColor;
+            box-shadow: 0 0 0 4px var(--bg);
+        }
+
+        .timeline-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.75rem;
+            box-shadow: var(--shadow-sm);
+            text-align: left;
+            max-width: 320px;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .timeline-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
+        }
+
+        .timeline-card-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-num {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem;
+            color: white;
+        }
+
+        .timeline-card-title {
+            font-weight: 600; font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .timeline-card-meta {
+            font-size: 0.72rem; color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .timeline-card p {
+            font-size: 0.85rem; color: var(--text-secondary);
+            line-height: 1.55; margin-bottom: 12px;
+        }
+
+        .timeline-card-build {
+            display: flex; align-items: center; gap: 6px;
+            margin-top: 14px; padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.78rem; font-weight: 600;
+        }
+
+        .timeline-finish {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .timeline-finish-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 10px 24px;
+            background: var(--surface);
+            border: 1.5px solid var(--accent);
+            border-radius: 100px;
+            box-shadow: 0 0 0 4px var(--accent-50);
+            font-weight: 600; font-size: 0.88rem;
+            color: var(--accent-dark);
+        }
+
+        .timeline-finish-badge::before {
+            content: ''; width: 8px; height: 8px;
+            border-radius: 50%; background: var(--accent);
+        }
+
+        /* ═══ PHASE OVERVIEW GRID ═══ */
         .phase-grid {
-            display: grid; grid-template-columns: 1fr 1fr;
-            gap: 1rem; margin-top: 1.2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 1.5rem;
         }
 
         .phase-card {
-            background: var(--white); border-radius: var(--radius);
-            padding: 1.4rem 1.5rem; box-shadow: var(--shadow-soft);
-            border: 2px solid transparent; position: relative; overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.6rem;
+            box-shadow: var(--shadow-xs);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        .phase-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+        .phase-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            border-color: var(--border-strong);
         }
 
-        .phase-card.c1 { border-color: rgba(255,107,107,0.15); }
-        .phase-card.c1::before { background: linear-gradient(135deg, var(--coral), var(--coral-light)); }
-        .phase-card.c2 { border-color: rgba(78,205,196,0.15); }
-        .phase-card.c2::before { background: linear-gradient(135deg, var(--teal), var(--teal-light)); }
-        .phase-card.c3 { border-color: rgba(155,89,182,0.15); }
-        .phase-card.c3::before { background: linear-gradient(135deg, var(--purple), #bb8fce); }
-        .phase-card.c4 { border-color: rgba(52,152,219,0.15); }
-        .phase-card.c4::before { background: linear-gradient(135deg, var(--blue), #85c1e9); }
+        .phase-card-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 14px;
+        }
 
-        .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-
-        .phase-num {
-            width: 32px; height: 32px; border-radius: 10px;
+        .phase-card-num {
+            width: 32px; height: 32px;
+            border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Nunito', sans-serif; font-weight: 900;
-            font-size: 0.85rem; color: white;
+            font-weight: 700; font-size: 0.85rem;
+            color: white;
         }
 
-        .phase-card.c1 .phase-num { background: var(--coral); }
-        .phase-card.c2 .phase-num { background: var(--teal); }
-        .phase-card.c3 .phase-num { background: var(--purple); }
-        .phase-card.c4 .phase-num { background: var(--blue); }
-
-        .phase-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; color: var(--charcoal); }
-        .phase-weeks { font-size: 0.72rem; color: var(--gray); font-weight: 600; }
-
-        .phase-items { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-
-        .phase-items li {
-            font-size: 0.85rem; color: var(--gray); padding-left: 16px; position: relative;
+        .phase-card-title {
+            font-weight: 600; font-size: 1rem;
+            color: var(--text);
         }
 
-        .phase-items li::before {
+        .phase-card-meta {
+            font-size: 0.72rem; color: var(--text-muted); font-weight: 500;
+        }
+
+        .phase-card-items {
+            list-style: none; display: flex; flex-direction: column; gap: 6px;
+        }
+
+        .phase-card-items li {
+            font-size: 0.85rem; color: var(--text-secondary);
+            padding-left: 18px; position: relative;
+        }
+
+        .phase-card-items li::before {
             content: ''; position: absolute; left: 0; top: 8px;
-            width: 6px; height: 6px; border-radius: 50%; background: var(--sand);
+            width: 6px; height: 1.5px; background: var(--border-strong);
         }
 
-        .phase-build {
-            margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sand);
-            font-size: 0.78rem; font-weight: 700; color: var(--gray);
+        .phase-card-build {
+            margin-top: 14px; padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.78rem; font-weight: 600;
+            display: flex; align-items: center; gap: 6px;
         }
 
         /* ═══ PROGRESS BAR ═══ */
-        .progress-row { display: flex; gap: 4px; margin: 1.2rem 0 0.4rem; }
-        .progress-seg { flex: 1; height: 7px; border-radius: 100px; }
+        .progress-row { display: flex; gap: 4px; margin: 2rem 0 8px; }
+        .progress-seg { flex: 1; height: 8px; border-radius: 100px; }
         .progress-labels {
             display: flex; justify-content: space-between;
-            font-size: 0.68rem; color: var(--gray); font-weight: 600;
-            text-transform: uppercase; letter-spacing: 0.04em;
+            font-size: 0.7rem; color: var(--text-muted);
+            font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;
         }
 
-        /* ═══ SKILL TRANSFER ═══ */
-        .transfer-row {
-            display: flex; align-items: center; padding: 8px 0;
-            border-bottom: 1px solid var(--sand); gap: 12px;
+        /* ═══ SKILL TRANSFER TABLE ═══ */
+        .transfer-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-top: 1.5rem;
         }
-        .transfer-row:last-child { border-bottom: none; }
-        .transfer-from { flex: 1; font-size: 0.88rem; color: var(--gray); }
-        .transfer-arrow { color: var(--coral); font-size: 0.9rem; flex-shrink: 0; font-weight: 700; }
-        .transfer-to { flex: 1; font-size: 0.88rem; color: var(--charcoal); font-weight: 700; }
+
+        .transfer-row {
+            display: flex; align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-subtle);
+            gap: 16px;
+        }
+
+        .transfer-row:last-child { border-bottom: none; padding-bottom: 0; }
+        .transfer-row:first-child { padding-top: 0; }
+
+        .transfer-from {
+            flex: 1; font-size: 0.9rem;
+            color: var(--text-muted); font-weight: 500;
+        }
+
+        .transfer-arrow {
+            color: var(--primary);
+            flex-shrink: 0;
+            width: 16px; height: 16px;
+        }
+
+        .transfer-to {
+            flex: 1; font-size: 0.9rem;
+            color: var(--text); font-weight: 600;
+        }
 
         /* ═══ STEP LIST ═══ */
-        .step-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+        .step-list { display: flex; flex-direction: column; gap: 12px; margin-top: 1.5rem; }
 
         .step-item {
-            background: var(--white); border-radius: var(--radius);
-            padding: 1.2rem 1.4rem; box-shadow: var(--shadow-soft);
-            display: flex; gap: 1rem; align-items: flex-start;
-            border: 1px solid var(--sand);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.6rem;
+            box-shadow: var(--shadow-xs);
+            display: flex; gap: 18px; align-items: flex-start;
+            transition: all 0.2s ease;
+        }
+
+        .step-item:hover {
+            box-shadow: var(--shadow-sm);
+            border-color: var(--border-strong);
         }
 
         .step-num {
-            width: 34px; height: 34px; border-radius: 50%;
+            width: 32px; height: 32px;
+            border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Nunito', sans-serif; font-weight: 900;
-            font-size: 0.82rem; color: white; flex-shrink: 0;
+            font-weight: 700; font-size: 0.85rem;
+            color: white; flex-shrink: 0;
         }
 
         .step-content { flex: 1; }
-        .step-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; color: var(--charcoal); margin-bottom: 4px; }
-        .step-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.6; margin: 0; }
 
-        .step-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-
-        .tag {
-            display: inline-block; padding: 3px 12px; border-radius: 999px;
-            font-size: 0.7rem; font-weight: 700;
+        .step-title {
+            font-weight: 600; font-size: 1rem;
+            color: var(--text); margin-bottom: 6px;
+            letter-spacing: -0.015em;
         }
 
-        .tag-coral { background: rgba(255,107,107,0.12); color: var(--coral-dark); }
-        .tag-teal { background: rgba(78,205,196,0.12); color: var(--teal-dark); }
-        .tag-purple { background: rgba(155,89,182,0.12); color: var(--purple); }
-        .tag-sunny { background: rgba(255,230,109,0.25); color: #b8860b; }
-        .tag-blue { background: rgba(52,152,219,0.12); color: var(--blue); }
-        .tag-green { background: rgba(39,174,96,0.12); color: var(--green); }
+        .step-desc {
+            font-size: 0.9rem; color: var(--text-secondary);
+            line-height: 1.6; margin: 0;
+        }
+
+        .step-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.72rem; font-weight: 500;
+            border: 1px solid;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .tag-primary { background: var(--primary-100); color: var(--primary-dark); border-color: var(--primary-200); }
+        .tag-accent { background: var(--accent-50); color: var(--accent-dark); border-color: var(--accent-100); }
+        .tag-amber { background: var(--amber-50); color: var(--amber); border-color: rgba(217,119,6,0.2); }
+        .tag-rose { background: var(--rose-50); color: var(--rose); border-color: rgba(225,29,72,0.2); }
+        .tag-sky { background: var(--sky-50); color: var(--sky); border-color: rgba(2,132,199,0.2); }
+        .tag-muted { background: var(--surface-soft); color: var(--text-muted); border-color: var(--border); }
 
         /* ═══ CODE BLOCK ═══ */
         .code-block {
-            background: #1e1e2e; border-radius: var(--radius);
-            overflow: hidden; margin: 1rem 0;
+            background: #1B1B30;
+            border: 1px solid #2D2D4A;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin: 1.25rem 0;
+            box-shadow: var(--shadow-sm);
         }
 
         .code-header {
-            display: flex; align-items: center; gap: 6px;
-            padding: 10px 16px; background: #181825; border-bottom: 1px solid #313244;
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 16px;
+            background: #15152A;
+            border-bottom: 1px solid #2D2D4A;
         }
 
         .code-dot { width: 10px; height: 10px; border-radius: 50%; }
-        .code-dot:nth-child(1) { background: #f38ba8; }
-        .code-dot:nth-child(2) { background: #f9e2af; }
-        .code-dot:nth-child(3) { background: #a6e3a1; }
+        .code-dot:nth-child(1) { background: #FF5F57; }
+        .code-dot:nth-child(2) { background: #FEBC2E; }
+        .code-dot:nth-child(3) { background: #28C840; }
 
         .code-filename {
-            margin-left: 10px; font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem; color: #6c7086;
+            margin-left: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem; color: #6B7191;
         }
 
         .code-body {
-            padding: 16px 20px; font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem; line-height: 1.7; color: #cdd6f4;
+            padding: 16px 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem; line-height: 1.7;
+            color: #E0E2F0;
             white-space: pre; overflow-x: auto;
         }
 
-        .code-body .kw { color: #cba6f7; }
-        .code-body .fn { color: #89b4fa; }
-        .code-body .str { color: #a6e3a1; }
-        .code-body .cm { color: #6c7086; font-style: italic; }
-        .code-body .num { color: #fab387; }
+        .code-body .kw { color: #C4B5FD; }
+        .code-body .fn { color: #93C5FD; }
+        .code-body .str { color: #86EFAC; }
+        .code-body .cm { color: #6B7191; font-style: italic; }
+        .code-body .num { color: #FCA5A5; }
 
         /* ═══ CONCEPT GRID ═══ */
-        .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1rem 0; }
+        .concept-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 1.25rem 0;
+        }
 
         .concept-card {
-            background: var(--white); border-radius: var(--radius);
-            padding: 1.2rem 1.4rem; box-shadow: var(--shadow-soft);
-            border-left: 4px solid var(--coral);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem 1.4rem;
+            box-shadow: var(--shadow-xs);
+            transition: all 0.2s ease;
         }
-        .concept-card:nth-child(2) { border-left-color: var(--teal); }
-        .concept-card:nth-child(3) { border-left-color: var(--purple); }
-        .concept-card:nth-child(4) { border-left-color: var(--blue); }
 
-        .concept-name { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem; color: var(--charcoal); margin-bottom: 4px; }
-        .concept-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.5; margin: 0; }
+        .concept-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+
+        .concept-icon-wrap {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .concept-card:nth-child(1) .concept-icon-wrap { background: var(--primary-100); color: var(--primary-dark); }
+        .concept-card:nth-child(2) .concept-icon-wrap { background: var(--accent-50); color: var(--accent-dark); }
+        .concept-card:nth-child(3) .concept-icon-wrap { background: var(--amber-50); color: var(--amber); }
+        .concept-card:nth-child(4) .concept-icon-wrap { background: var(--rose-50); color: var(--rose); }
+
+        .concept-icon-wrap .icon { width: 18px; height: 18px; }
+
+        .concept-name {
+            font-weight: 600; font-size: 0.95rem;
+            color: var(--text); margin-bottom: 4px;
+        }
+
+        .concept-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55; margin: 0; }
+
+        /* ═══ COMPRESSION STRATEGY GRID ═══ */
+        .strategy-grid {
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .strategy-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.5rem;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .strategy-card-num {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem; font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .strategy-card-title {
+            font-weight: 600; font-size: 0.92rem;
+            color: var(--text); margin-bottom: 8px;
+        }
+
+        .strategy-card-desc {
+            font-size: 0.82rem; color: var(--text-secondary);
+            line-height: 1.55; margin-bottom: 12px;
+        }
+
+        .strategy-card-tradeoff {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+        }
 
         /* ═══ CALLOUT ═══ */
         .callout {
-            padding: 1rem 1.4rem; border-radius: var(--radius);
-            margin: 1.2rem 0; display: flex; gap: 0.8rem; align-items: flex-start;
+            padding: 1.1rem 1.4rem;
+            border-radius: var(--radius);
+            margin: 1.25rem 0;
+            display: flex; gap: 14px; align-items: flex-start;
+            border: 1px solid;
+            background: var(--surface);
         }
-        .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
-        .callout p { margin: 0; font-size: 0.9rem; line-height: 1.6; }
-        .callout strong { color: var(--charcoal); }
-        .callout-coral { background: rgba(255,107,107,0.06); border-left: 4px solid var(--coral); }
-        .callout-teal { background: rgba(78,205,196,0.08); border-left: 4px solid var(--teal); }
-        .callout-sunny { background: rgba(255,230,109,0.15); border-left: 4px solid #f0c040; }
-        .callout-info { background: rgba(52,152,219,0.08); border-left: 4px solid #3498db; }
+
+        .callout-icon {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .callout-icon .icon { width: 16px; height: 16px; }
+
+        .callout p { margin: 0; font-size: 0.92rem; line-height: 1.6; }
+        .callout strong { color: var(--text); }
+
+        .callout.info { border-color: var(--primary-200); }
+        .callout.info .callout-icon { background: var(--primary-100); color: var(--primary-dark); }
+
+        .callout.success { border-color: rgba(5,150,105,0.2); }
+        .callout.success .callout-icon { background: var(--accent-50); color: var(--accent-dark); }
+
+        .callout.warn { border-color: rgba(217,119,6,0.2); }
+        .callout.warn .callout-icon { background: var(--amber-50); color: var(--amber); }
+
+        .callout.tip { border-color: rgba(2,132,199,0.2); }
+        .callout.tip .callout-icon { background: var(--sky-50); color: var(--sky); }
 
         /* ═══ TWO COL ═══ */
-        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 1rem; }
+
+        .info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.6rem;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .info-card h3 {
+            margin-top: 0;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1rem;
+        }
+
+        .info-card-icon {
+            width: 30px; height: 30px;
+            border-radius: 8px;
+            background: var(--primary-100);
+            color: var(--primary-dark);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-card p { font-size: 0.88rem; line-height: 1.55; }
 
         /* ═══ PROJECT CARDS ═══ */
-        .project-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
+        .project-list { display: flex; flex-direction: column; gap: 10px; margin-top: 1.5rem; }
 
         .project-card {
-            background: var(--white); border-radius: var(--radius);
-            padding: 1rem 1.2rem; box-shadow: var(--shadow-soft);
-            display: flex; align-items: center; gap: 1rem;
-            border: 1px solid var(--sand);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.1rem 1.4rem;
+            box-shadow: var(--shadow-xs);
+            display: flex; align-items: center; gap: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-sm);
+            border-color: var(--border-strong);
+            transform: translateX(2px);
         }
 
         .project-num {
-            width: 36px; height: 36px; border-radius: 50%;
+            width: 32px; height: 32px;
+            border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Nunito', sans-serif; font-weight: 900;
-            font-size: 0.82rem; color: white; flex-shrink: 0;
+            font-weight: 700; font-size: 0.85rem;
+            color: white; flex-shrink: 0;
         }
 
-        .project-info { flex: 1; }
-        .project-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.92rem; color: var(--charcoal); }
-        .project-learn { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+        .project-info { flex: 1; min-width: 0; }
+        .project-title { font-weight: 600; font-size: 0.95rem; color: var(--text); }
+        .project-learn { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
         .project-link {
-            font-size: 0.72rem; font-weight: 700; color: var(--teal-dark);
-            padding: 6px 14px; border-radius: 999px;
-            background: rgba(78,205,196,0.12); flex-shrink: 0;
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.78rem; font-weight: 600; color: var(--primary-dark);
+            padding: 6px 14px; border-radius: 8px;
+            background: var(--primary-100);
+            flex-shrink: 0;
+            transition: all 0.15s ease;
         }
 
-        /* ═══ INDUSTRY PROJECT CARDS ═══ */
+        .project-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ═══ INDUSTRY CARDS ═══ */
         .industry-card {
-            background: var(--white); border-radius: var(--radius-lg);
-            padding: 1.8rem 2rem; box-shadow: var(--shadow-soft);
-            margin-bottom: 1.2rem; position: relative; overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
         }
 
-        .industry-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+        .industry-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-strong);
         }
 
-        .industry-card.coral { border: 2px solid rgba(255,107,107,0.15); }
-        .industry-card.coral::before { background: linear-gradient(135deg, var(--coral), var(--coral-light)); }
-        .industry-card.teal { border: 2px solid rgba(78,205,196,0.15); }
-        .industry-card.teal::before { background: linear-gradient(135deg, var(--teal), var(--teal-light)); }
-        .industry-card.purple { border: 2px solid rgba(155,89,182,0.15); }
-        .industry-card.purple::before { background: linear-gradient(135deg, var(--purple), #bb8fce); }
+        .industry-header {
+            display: flex; align-items: center; gap: 14px;
+            margin-bottom: 14px;
+        }
 
-        .industry-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+        .industry-num {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.95rem;
+            color: white;
+            flex-shrink: 0;
+        }
 
-        .industry-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.8rem 0; }
+        .industry-title { font-weight: 600; font-size: 1.05rem; color: var(--text); margin-bottom: 2px; }
+        .industry-source { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+
+        .industry-meta {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 12px; margin: 1rem 0;
+        }
 
         .industry-meta-box {
-            background: var(--cream); border-radius: 12px; padding: 1rem 1.2rem;
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 1rem 1.1rem;
+            border: 1px solid var(--border-subtle);
         }
 
         .industry-meta-box h4 {
-            font-size: 0.82rem; margin-bottom: 6px;
+            font-size: 0.78rem; font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase; letter-spacing: 0.05em;
+            margin-bottom: 8px;
         }
 
         .industry-footer {
             display: flex; align-items: center; justify-content: space-between;
-            padding-top: 10px; border-top: 1px solid var(--sand); margin-top: 0.8rem;
+            padding-top: 14px; margin-top: 14px;
+            border-top: 1px solid var(--border-subtle);
+            gap: 16px;
         }
 
-        .industry-footer .lesson { font-size: 0.82rem; color: var(--gray); }
+        .industry-footer .lesson { font-size: 0.85rem; color: var(--text-secondary); flex: 1; }
+        .industry-footer .lesson strong { color: var(--text); }
 
         /* ═══ RESOURCE TABLE ═══ */
         .resource-table {
             width: 100%; border-collapse: separate; border-spacing: 0;
-            border-radius: var(--radius); overflow: hidden;
-            border: 1px solid var(--sand); margin: 1rem 0;
+            border-radius: var(--radius-lg); overflow: hidden;
+            border: 1px solid var(--border);
+            margin: 1.25rem 0;
+            box-shadow: var(--shadow-sm);
         }
 
-        .resource-table thead { background: var(--charcoal); color: white; }
+        .resource-table thead { background: var(--surface-soft); }
 
         .resource-table th {
-            padding: 10px 16px; text-align: left;
-            font-size: 0.72rem; font-weight: 700;
+            padding: 12px 18px; text-align: left;
+            font-size: 0.72rem; font-weight: 600;
+            color: var(--text-muted);
             text-transform: uppercase; letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border);
         }
 
         .resource-table td {
-            padding: 10px 16px; font-size: 0.88rem; color: var(--gray);
-            border-bottom: 1px solid var(--sand); background: var(--white);
+            padding: 14px 18px; font-size: 0.88rem;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--surface);
         }
 
         .resource-table tr:last-child td { border-bottom: none; }
-        .resource-table a { color: var(--teal-dark); font-weight: 600; }
+        .resource-table tr:hover td { background: var(--surface-soft); }
+        .resource-table a { color: var(--primary-dark); font-weight: 600; }
 
         .badge-free {
-            display: inline-block; padding: 2px 10px; border-radius: 999px;
-            font-size: 0.65rem; font-weight: 700;
-            background: rgba(78,205,196,0.15); color: var(--teal-dark);
-            text-transform: uppercase; letter-spacing: 0.03em;
+            display: inline-block;
+            padding: 3px 10px; border-radius: 6px;
+            font-size: 0.7rem; font-weight: 600;
+            background: var(--accent-50); color: var(--accent-dark);
+            border: 1px solid var(--accent-100);
+            text-transform: uppercase; letter-spacing: 0.04em;
+            font-family: 'JetBrains Mono', monospace;
         }
 
         /* ═══ FAQ ═══ */
+        .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }
+
         .faq-item {
-            background: var(--white); border-radius: var(--radius);
-            padding: 1.2rem 1.4rem; margin-bottom: 0.6rem;
-            box-shadow: var(--shadow-soft); border: 1px solid var(--sand);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.6rem;
+            box-shadow: var(--shadow-xs);
+            transition: all 0.2s ease;
         }
 
-        .faq-q { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; color: var(--charcoal); margin-bottom: 4px; }
-        .faq-a { font-size: 0.88rem; color: var(--gray); line-height: 1.6; margin: 0; }
+        .faq-item:hover { box-shadow: var(--shadow-sm); border-color: var(--border-strong); }
+
+        .faq-q {
+            font-weight: 600; font-size: 1rem;
+            color: var(--text); margin-bottom: 6px;
+            letter-spacing: -0.015em;
+        }
+
+        .faq-a {
+            font-size: 0.9rem; color: var(--text-secondary);
+            line-height: 1.6; margin: 0;
+        }
 
         /* ═══ DIVIDER ═══ */
         .divider {
-            display: flex; align-items: center; gap: 14px; margin: 2rem 0 1.2rem;
+            display: flex; align-items: center; gap: 16px;
+            margin: 3rem 0 1.5rem;
         }
+
         .divider::before, .divider::after {
             content: ''; flex: 1; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--sand), transparent);
-        }
-        .divider-label {
-            font-family: 'Nunito', sans-serif; font-size: 0.7rem; font-weight: 800;
-            color: var(--gray); letter-spacing: 0.1em; text-transform: uppercase;
+            background: var(--border);
         }
 
-        /* ═══ CTA SECTION ═══ */
-        .cta-section {
-            text-align: center; padding: 3rem 0; border-top: 1px solid var(--sand);
+        .divider-label {
+            font-size: 0.7rem; font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.1em;
         }
+
+        /* ═══ NEXT STEP / CTA ═══ */
+        .cta-section {
+            text-align: center;
+            padding: 5rem 0 3rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+
+        .cta-section h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700; letter-spacing: -0.03em;
+            margin-bottom: 12px;
+        }
+
+        .cta-section h2 .accent { color: var(--accent); }
+
+        .next-steps {
+            display: inline-flex; flex-direction: column; gap: 10px;
+            margin: 2rem 0; text-align: left;
+            padding: 1.5rem 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .next-step-item {
+            display: flex; gap: 14px; align-items: center;
+            font-size: 0.95rem; color: var(--text-secondary);
+        }
+
+        .next-step-num {
+            width: 28px; height: 28px; border-radius: 8px;
+            background: var(--primary-100);
+            color: var(--primary-dark);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        .next-step-item.primary { color: var(--text); font-weight: 600; }
+        .next-step-item.primary .next-step-num { background: var(--text); color: white; }
 
         .discord-card {
-            background: var(--white); border-radius: var(--radius-lg);
-            padding: 2rem; box-shadow: var(--shadow-soft);
-            border: 2px solid rgba(88,101,242,0.15);
-            text-align: center; max-width: 480px; margin: 1.5rem auto;
+            background: linear-gradient(135deg, #5865F2 0%, #4752C4 100%);
+            border-radius: var(--radius-lg);
+            padding: 2rem 2.25rem;
+            color: white;
+            text-align: center;
+            max-width: 520px; margin: 2rem auto;
+            box-shadow: 0 8px 32px rgba(88,101,242,0.25);
+        }
+
+        .discord-card-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.15);
+            display: inline-flex; align-items: center; justify-content: center;
+            margin-bottom: 14px;
+            color: white;
+        }
+
+        .discord-card-icon .icon { width: 24px; height: 24px; }
+
+        .discord-card h3 {
+            color: white; font-size: 1.15rem;
+            font-weight: 600; margin: 0 0 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .discord-card p {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.92rem;
+            margin: 0 0 1.25rem; line-height: 1.55;
         }
 
         .discord-btn {
-            display: inline-block; padding: 10px 28px; border-radius: 999px;
-            background: #5865F2; color: white;
-            font-family: 'Nunito', sans-serif; font-weight: 800;
-            font-size: 0.88rem; letter-spacing: 0.02em; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 11px 24px;
+            background: white;
+            color: #4752C4;
+            border-radius: 100px;
+            font-weight: 700; font-size: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
         }
 
-        .discord-btn:hover { background: #4752C4; color: white; }
+        .discord-btn:hover { color: #4752C4; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
 
         .footer-author {
-            margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--sand);
+            margin-top: 3rem; padding-top: 2rem;
+            border-top: 1px solid var(--border);
         }
+
+        .footer-author h4 {
+            font-size: 1.05rem; font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .footer-author p { font-size: 0.88rem; color: var(--text-muted); margin: 0; }
+
+        .footer-links {
+            display: flex; gap: 1.5rem; justify-content: center;
+            margin-top: 1rem; flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            font-size: 0.82rem; color: var(--text-muted);
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .footer-links a strong { color: var(--text-secondary); }
 
         /* ═══ MOBILE ═══ */
         @media (max-width: 900px) {
             .sidebar { display: none; }
             .main { margin-left: 0; }
-            .content-wrapper { padding: 0 1.5rem 3rem; }
-            .phase-grid, .concept-grid, .two-col, .industry-meta { grid-template-columns: 1fr; }
+            .content-wrapper { padding: 0 1.5rem 4rem; }
+            .phase-grid, .concept-grid, .two-col, .industry-meta, .strategy-grid { grid-template-columns: 1fr; }
+            .timeline-line { left: 22px; }
+            .timeline-row { flex-direction: row !important; }
+            .timeline-row.left .timeline-card-wrap, .timeline-row.right .timeline-card-wrap {
+                flex: 1; padding-left: 1.5rem; padding-right: 0; text-align: left;
+                display: block; justify-content: flex-start;
+            }
+            .timeline-row.left .timeline-spacer, .timeline-row.right .timeline-spacer { display: none; }
+            .timeline-card { max-width: 100%; }
+            .timeline-node { width: 44px; }
         }
     </style>
 </head>
@@ -532,249 +1139,241 @@
      ═══════════════════════════════════════════════════ -->
 <aside class="sidebar">
     <div class="sidebar-brand">
-        <h3>Web Dev <span class="coral">→</span> <span class="teal">AI</span></h3>
-        <p>12-Week Roadmap</p>
+        <div class="sidebar-brand-mark">12-Week Roadmap</div>
+        <h3>Web Developer → AI Engineer</h3>
+        <p>By Varun Bhatt</p>
     </div>
 
     <nav class="sidebar-nav">
         <div class="nav-group">
             <div class="nav-group-label">Overview</div>
-            <a href="#roadmap-visual" class="nav-link"><span class="nav-dot" style="background:var(--green);"></span> Visual Roadmap</a>
-            <a href="#overview" class="nav-link"><span class="nav-dot" style="background:var(--coral);"></span> The Big Picture</a>
-            <a href="#advantage" class="nav-link"><span class="nav-dot" style="background:var(--teal);"></span> Your Unfair Advantage</a>
+            <a href="#roadmap-visual" class="nav-link"><span class="nav-dot"></span> Visual Roadmap</a>
+            <a href="#overview" class="nav-link"><span class="nav-dot"></span> The Big Picture</a>
+            <a href="#advantage" class="nav-link"><span class="nav-dot"></span> Your Unfair Advantage</a>
         </div>
 
         <div class="nav-group">
             <div class="nav-group-label">Phases</div>
-            <a href="#phase1" class="nav-link"><span class="nav-dot" style="background:var(--coral);"></span> Phase 1: Python + AI</a>
-            <a href="#phase2" class="nav-link"><span class="nav-dot" style="background:var(--teal);"></span> Phase 2: Data + RAG</a>
-            <a href="#phase3" class="nav-link"><span class="nav-dot" style="background:var(--purple);"></span> Phase 3: Agents</a>
-            <a href="#phase4" class="nav-link"><span class="nav-dot" style="background:var(--blue);"></span> Phase 4: Production</a>
+            <a href="#phase1" class="nav-link"><span class="nav-dot" style="background:var(--primary);"></span> Phase 1: Python + AI</a>
+            <a href="#phase2" class="nav-link"><span class="nav-dot" style="background:var(--accent);"></span> Phase 2: Data + RAG</a>
+            <a href="#phase3" class="nav-link"><span class="nav-dot" style="background:var(--amber);"></span> Phase 3: Agents</a>
+            <a href="#phase4" class="nav-link"><span class="nav-dot" style="background:var(--rose);"></span> Phase 4: Production</a>
         </div>
 
         <div class="nav-group">
             <div class="nav-group-label">Projects</div>
-            <a href="#projects" class="nav-link"><span class="nav-dot" style="background:var(--coral);"></span> Portfolio Projects</a>
-            <a href="#industry" class="nav-link"><span class="nav-dot" style="background:var(--green);"></span> Industry Projects</a>
+            <a href="#projects" class="nav-link"><span class="nav-dot"></span> Portfolio Projects</a>
+            <a href="#industry" class="nav-link"><span class="nav-dot"></span> Industry Projects</a>
         </div>
 
         <div class="nav-group">
             <div class="nav-group-label">Resources</div>
-            <a href="#resources" class="nav-link"><span class="nav-dot" style="background:var(--teal);"></span> Free Courses</a>
-            <a href="#faq" class="nav-link"><span class="nav-dot" style="background:var(--sunny);"></span> FAQ</a>
-            <a href="#next-step" class="nav-link"><span class="nav-dot" style="background:var(--coral);"></span> Next Step</a>
+            <a href="#resources" class="nav-link"><span class="nav-dot"></span> Free Courses</a>
+            <a href="#faq" class="nav-link"><span class="nav-dot"></span> FAQ</a>
+            <a href="#next-step" class="nav-link"><span class="nav-dot"></span> Next Step</a>
         </div>
     </nav>
 
     <div class="sidebar-footer">
-        <a href="https://www.linkedin.com/in/varunbhtt21/">LinkedIn: <strong style="color:var(--teal-dark);">Varun Bhatt</strong></a>
-        <a href="https://www.youtube.com/@varunbhatt21">YouTube: <strong style="color:var(--coral);">Zero Se Production Tak</strong></a>
-        <a href="https://topmate.io/varun_bhatt21">Topmate: <strong style="color:var(--purple);">Book 1-on-1</strong></a>
+        <a href="https://www.linkedin.com/in/varunbhtt21/">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn: <strong>Varun Bhatt</strong>
+        </a>
+        <a href="https://www.youtube.com/@varunbhatt21">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+            YouTube: <strong>Zero Se Production Tak</strong>
+        </a>
+        <a href="https://topmate.io/varun_bhatt21">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+            Topmate: <strong>Book 1-on-1</strong>
+        </a>
     </div>
 </aside>
 
 
 <!-- ═══════════════════════════════════════════════════
-     MAIN CONTENT
+     MAIN
      ═══════════════════════════════════════════════════ -->
 <div class="main">
 <div class="content-wrapper">
 
 <!-- HERO -->
 <header class="hero">
-    <div class="hero-badge">12-Week Learning Roadmap</div>
-    <h1>Web Developer <span class="coral">→</span> <span class="teal">AI Engineer</span></h1>
-    <p class="lead">You already know APIs, databases, and deployment. That's 50% of AI engineering. This roadmap covers the other 50%.</p>
+    <div class="hero-eyebrow">12-Week Learning Roadmap</div>
+    <h1>Web Developer<br><span class="arrow">→</span> <span class="accent">AI Engineer</span></h1>
+    <p class="lead">You already know APIs, databases, and deployment.<br>That's 50% of AI engineering. This roadmap covers the other 50%.</p>
     <div class="hero-stats">
-        <div class="hero-stat"><span class="hero-stat-num" style="color:var(--coral)">12</span><span class="hero-stat-label">Weeks</span></div>
-        <div class="hero-stat"><span class="hero-stat-num" style="color:var(--teal)">4</span><span class="hero-stat-label">Phases</span></div>
-        <div class="hero-stat"><span class="hero-stat-num" style="color:var(--purple)">12</span><span class="hero-stat-label">Projects</span></div>
-        <div class="hero-stat"><span class="hero-stat-num" style="color:var(--blue)">100%</span><span class="hero-stat-label">Free Resources</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">12</span><span class="hero-stat-label">Weeks</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">4</span><span class="hero-stat-label">Phases</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">12</span><span class="hero-stat-label">Projects</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">100%</span><span class="hero-stat-label">Free Resources</span></div>
     </div>
+    <a href="#roadmap-visual" class="hero-cta">
+        Explore the roadmap
+        <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
 </header>
 
 <!-- VISUAL ROADMAP -->
-<section id="roadmap-visual" class="section" style="border-top:none; padding-top:2rem;">
-    <h2 style="text-align:center;">Your <span class="coral">Journey</span> at a Glance</h2>
-    <p class="section-lead" style="text-align:center; max-width:100%; margin:0 auto 2.5rem;">From your first Python line to deploying production AI — here's the complete flow.</p>
+<section id="roadmap-visual" class="section">
+    <div class="section-eyebrow">The Journey</div>
+    <h2 style="text-align:center; margin-left:auto; margin-right:auto; max-width:600px;">Your Path at a Glance</h2>
+    <p class="section-lead" style="text-align:center; margin-left:auto; margin-right:auto;">From your first Python line to deploying production AI — the complete flow.</p>
 
-    <!-- VISUAL FLOWCHART -->
-    <div style="position:relative; max-width:780px; margin:0 auto;">
+    <div class="timeline">
+        <div class="timeline-line"></div>
 
-        <!-- VERTICAL TIMELINE LINE -->
-        <div style="position:absolute; left:50%; top:0; bottom:0; width:3px; background:linear-gradient(180deg, var(--coral), var(--teal) 33%, var(--purple) 66%, var(--blue)); border-radius:3px; transform:translateX(-50%);"></div>
-
-        <!-- PHASE 1 — LEFT -->
-        <div style="display:flex; align-items:flex-start; margin-bottom:2rem; position:relative;">
-            <div style="flex:1; text-align:right; padding-right:2.5rem;">
-                <div style="background:var(--white); border-radius:var(--radius-lg); padding:1.5rem 1.8rem; box-shadow:var(--shadow-soft); border:2px solid rgba(255,107,107,0.15); display:inline-block; text-align:left; max-width:320px; position:relative;">
-                    <div style="position:absolute; top:0; left:0; right:0; height:4px; border-radius:var(--radius-lg) var(--radius-lg) 0 0; background:linear-gradient(135deg, var(--coral), var(--coral-light));"></div>
-                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-                        <div style="width:32px; height:32px; border-radius:10px; background:var(--coral); color:white; display:flex; align-items:center; justify-content:center; font-family:'Nunito',sans-serif; font-weight:900; font-size:0.85rem;">1</div>
-                        <div><div style="font-family:'Nunito',sans-serif; font-weight:800; font-size:0.95rem; color:var(--charcoal);">Python + AI Basics</div><div style="font-size:0.7rem; color:var(--gray);">Week 1–3</div></div>
+        <!-- PHASE 1 LEFT -->
+        <div class="timeline-row left">
+            <div class="timeline-card-wrap">
+                <div class="timeline-card">
+                    <div class="timeline-card-header">
+                        <div class="timeline-num" style="background:var(--primary);">1</div>
+                        <div>
+                            <div class="timeline-card-title">Python + AI Basics</div>
+                            <div class="timeline-card-meta">Week 1–3</div>
+                        </div>
                     </div>
-                    <div style="font-size:0.82rem; color:var(--gray); line-height:1.5; margin-bottom:10px;">Learn Python for AI. Make your first API call. Understand context — the one concept that explains everything.</div>
-                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
-                        <span class="tag tag-coral">API Calls</span>
-                        <span class="tag tag-coral">Memory</span>
-                        <span class="tag tag-coral">Streamlit</span>
+                    <p>Learn Python for AI. Make your first API call. Master context — the one concept behind everything.</p>
+                    <div class="step-tags"><span class="tag tag-primary">API Calls</span><span class="tag tag-primary">Memory</span><span class="tag tag-primary">Streamlit</span></div>
+                    <div class="timeline-card-build" style="color:var(--primary-dark);">
+                        <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        Build: Terminal Chatbot with Memory
                     </div>
-                    <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--sand); font-size:0.78rem; font-weight:700; color:var(--coral-dark);">&#9881; Terminal Chatbot with Memory</div>
                 </div>
             </div>
-            <!-- NODE -->
-            <div style="width:40px; display:flex; justify-content:center; position:relative; z-index:2; flex-shrink:0;">
-                <div style="width:18px; height:18px; border-radius:50%; background:var(--coral); border:4px solid var(--cream); box-shadow:0 0 0 2px var(--coral);"></div>
-            </div>
-            <div style="flex:1;"></div>
+            <div class="timeline-node"><div class="timeline-node-dot" style="color:var(--primary);"></div></div>
+            <div class="timeline-spacer"></div>
         </div>
 
-        <!-- ARROW DOWN -->
-        <div style="text-align:center; margin:-0.8rem 0; position:relative; z-index:1;">
-            <span style="font-size:1.2rem; color:var(--sand);">&#8595;</span>
-        </div>
-
-        <!-- PHASE 2 — RIGHT -->
-        <div style="display:flex; align-items:flex-start; margin-bottom:2rem; position:relative;">
-            <div style="flex:1;"></div>
-            <!-- NODE -->
-            <div style="width:40px; display:flex; justify-content:center; position:relative; z-index:2; flex-shrink:0;">
-                <div style="width:18px; height:18px; border-radius:50%; background:var(--teal); border:4px solid var(--cream); box-shadow:0 0 0 2px var(--teal);"></div>
-            </div>
-            <div style="flex:1; padding-left:2.5rem;">
-                <div style="background:var(--white); border-radius:var(--radius-lg); padding:1.5rem 1.8rem; box-shadow:var(--shadow-soft); border:2px solid rgba(78,205,196,0.15); display:inline-block; text-align:left; max-width:320px; position:relative;">
-                    <div style="position:absolute; top:0; left:0; right:0; height:4px; border-radius:var(--radius-lg) var(--radius-lg) 0 0; background:linear-gradient(135deg, var(--teal), var(--teal-light));"></div>
-                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-                        <div style="width:32px; height:32px; border-radius:10px; background:var(--teal); color:white; display:flex; align-items:center; justify-content:center; font-family:'Nunito',sans-serif; font-weight:900; font-size:0.85rem;">2</div>
-                        <div><div style="font-family:'Nunito',sans-serif; font-weight:800; font-size:0.95rem; color:var(--charcoal);">Data Processing + RAG</div><div style="font-size:0.7rem; color:var(--gray);">Week 3–6</div></div>
+        <!-- PHASE 2 RIGHT -->
+        <div class="timeline-row right">
+            <div class="timeline-spacer"></div>
+            <div class="timeline-node"><div class="timeline-node-dot" style="color:var(--accent);"></div></div>
+            <div class="timeline-card-wrap">
+                <div class="timeline-card">
+                    <div class="timeline-card-header">
+                        <div class="timeline-num" style="background:var(--accent);">2</div>
+                        <div>
+                            <div class="timeline-card-title">Data Processing + RAG</div>
+                            <div class="timeline-card-meta">Week 3–6</div>
+                        </div>
                     </div>
-                    <div style="font-size:0.82rem; color:var(--gray); line-height:1.5; margin-bottom:10px;">Parse documents, chunk them, embed them, search semantically. 80% of enterprise AI apps use this.</div>
-                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
-                        <span class="tag tag-teal">Chunking</span>
-                        <span class="tag tag-teal">Embeddings</span>
-                        <span class="tag tag-teal">Vector DB</span>
+                    <p>Parse, chunk, embed, search. 80% of enterprise AI apps use this pattern.</p>
+                    <div class="step-tags"><span class="tag tag-accent">Chunking</span><span class="tag tag-accent">Embeddings</span><span class="tag tag-accent">Vector DB</span></div>
+                    <div class="timeline-card-build" style="color:var(--accent-dark);">
+                        <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        Build: Chat with Your Documents
                     </div>
-                    <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--sand); font-size:0.78rem; font-weight:700; color:var(--teal-dark);">&#9881; Chat with Your Documents</div>
                 </div>
             </div>
         </div>
 
-        <!-- ARROW DOWN -->
-        <div style="text-align:center; margin:-0.8rem 0; position:relative; z-index:1;">
-            <span style="font-size:1.2rem; color:var(--sand);">&#8595;</span>
-        </div>
-
-        <!-- PHASE 3 — LEFT -->
-        <div style="display:flex; align-items:flex-start; margin-bottom:2rem; position:relative;">
-            <div style="flex:1; text-align:right; padding-right:2.5rem;">
-                <div style="background:var(--white); border-radius:var(--radius-lg); padding:1.5rem 1.8rem; box-shadow:var(--shadow-soft); border:2px solid rgba(155,89,182,0.15); display:inline-block; text-align:left; max-width:320px; position:relative;">
-                    <div style="position:absolute; top:0; left:0; right:0; height:4px; border-radius:var(--radius-lg) var(--radius-lg) 0 0; background:linear-gradient(135deg, var(--purple), #bb8fce);"></div>
-                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-                        <div style="width:32px; height:32px; border-radius:10px; background:var(--purple); color:white; display:flex; align-items:center; justify-content:center; font-family:'Nunito',sans-serif; font-weight:900; font-size:0.85rem;">3</div>
-                        <div><div style="font-family:'Nunito',sans-serif; font-weight:800; font-size:0.95rem; color:var(--charcoal);">LangChain + Agents</div><div style="font-size:0.7rem; color:var(--gray);">Week 6–9</div></div>
+        <!-- PHASE 3 LEFT -->
+        <div class="timeline-row left">
+            <div class="timeline-card-wrap">
+                <div class="timeline-card">
+                    <div class="timeline-card-header">
+                        <div class="timeline-num" style="background:var(--amber);">3</div>
+                        <div>
+                            <div class="timeline-card-title">LangChain + Agents</div>
+                            <div class="timeline-card-meta">Week 6–9</div>
+                        </div>
                     </div>
-                    <div style="font-size:0.82rem; color:var(--gray); line-height:1.5; margin-bottom:10px;">Move from apps that answer to apps that act. Tool calling, multi-step reasoning, autonomous workflows.</div>
-                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
-                        <span class="tag tag-purple">LangGraph</span>
-                        <span class="tag tag-purple">Tool Calling</span>
-                        <span class="tag tag-purple">CrewAI</span>
+                    <p>Move from apps that answer to apps that act. Tool calling, multi-step reasoning.</p>
+                    <div class="step-tags"><span class="tag tag-amber">LangGraph</span><span class="tag tag-amber">Tool Calling</span><span class="tag tag-amber">CrewAI</span></div>
+                    <div class="timeline-card-build" style="color:var(--amber);">
+                        <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        Build: AI Research Agent
                     </div>
-                    <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--sand); font-size:0.78rem; font-weight:700; color:var(--purple);">&#9881; AI Research Agent</div>
                 </div>
             </div>
-            <!-- NODE -->
-            <div style="width:40px; display:flex; justify-content:center; position:relative; z-index:2; flex-shrink:0;">
-                <div style="width:18px; height:18px; border-radius:50%; background:var(--purple); border:4px solid var(--cream); box-shadow:0 0 0 2px var(--purple);"></div>
-            </div>
-            <div style="flex:1;"></div>
+            <div class="timeline-node"><div class="timeline-node-dot" style="color:var(--amber);"></div></div>
+            <div class="timeline-spacer"></div>
         </div>
 
-        <!-- ARROW DOWN -->
-        <div style="text-align:center; margin:-0.8rem 0; position:relative; z-index:1;">
-            <span style="font-size:1.2rem; color:var(--sand);">&#8595;</span>
-        </div>
-
-        <!-- PHASE 4 — RIGHT -->
-        <div style="display:flex; align-items:flex-start; margin-bottom:2rem; position:relative;">
-            <div style="flex:1;"></div>
-            <!-- NODE -->
-            <div style="width:40px; display:flex; justify-content:center; position:relative; z-index:2; flex-shrink:0;">
-                <div style="width:18px; height:18px; border-radius:50%; background:var(--blue); border:4px solid var(--cream); box-shadow:0 0 0 2px var(--blue);"></div>
-            </div>
-            <div style="flex:1; padding-left:2.5rem;">
-                <div style="background:var(--white); border-radius:var(--radius-lg); padding:1.5rem 1.8rem; box-shadow:var(--shadow-soft); border:2px solid rgba(52,152,219,0.15); display:inline-block; text-align:left; max-width:320px; position:relative;">
-                    <div style="position:absolute; top:0; left:0; right:0; height:4px; border-radius:var(--radius-lg) var(--radius-lg) 0 0; background:linear-gradient(135deg, var(--blue), #85c1e9);"></div>
-                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-                        <div style="width:32px; height:32px; border-radius:10px; background:var(--blue); color:white; display:flex; align-items:center; justify-content:center; font-family:'Nunito',sans-serif; font-weight:900; font-size:0.85rem;">4</div>
-                        <div><div style="font-family:'Nunito',sans-serif; font-weight:800; font-size:0.95rem; color:var(--charcoal);">Production + Portfolio</div><div style="font-size:0.7rem; color:var(--gray);">Week 9–12</div></div>
+        <!-- PHASE 4 RIGHT -->
+        <div class="timeline-row right">
+            <div class="timeline-spacer"></div>
+            <div class="timeline-node"><div class="timeline-node-dot" style="color:var(--rose);"></div></div>
+            <div class="timeline-card-wrap">
+                <div class="timeline-card">
+                    <div class="timeline-card-header">
+                        <div class="timeline-num" style="background:var(--rose);">4</div>
+                        <div>
+                            <div class="timeline-card-title">Production + Portfolio</div>
+                            <div class="timeline-card-meta">Week 9–12</div>
+                        </div>
                     </div>
-                    <div style="font-size:0.82rem; color:var(--gray); line-height:1.5; margin-bottom:10px;">MCP, evaluation, guardrails, FastAPI + Docker. Build your portfolio piece that gets callbacks.</div>
-                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
-                        <span class="tag tag-blue">MCP</span>
-                        <span class="tag tag-blue">FastAPI</span>
-                        <span class="tag tag-blue">Docker</span>
+                    <p>MCP, evaluation, guardrails, FastAPI + Docker. Build the portfolio piece that gets callbacks.</p>
+                    <div class="step-tags"><span class="tag tag-rose">MCP</span><span class="tag tag-rose">FastAPI</span><span class="tag tag-rose">Docker</span></div>
+                    <div class="timeline-card-build" style="color:var(--rose);">
+                        <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        Build: Production-Ready AI App
                     </div>
-                    <div style="margin-top:10px; padding-top:8px; border-top:1px solid var(--sand); font-size:0.78rem; font-weight:700; color:var(--blue);">&#9881; Production-Ready AI App</div>
                 </div>
             </div>
         </div>
 
-        <!-- FINISH NODE -->
-        <div style="text-align:center; position:relative; z-index:2; margin-top:-0.5rem;">
-            <div style="display:inline-flex; align-items:center; gap:8px; background:var(--white); border:2px solid var(--green); border-radius:999px; padding:8px 24px; box-shadow:var(--shadow-soft);">
-                <div style="width:12px; height:12px; border-radius:50%; background:var(--green);"></div>
-                <span style="font-family:'Nunito',sans-serif; font-weight:800; font-size:0.88rem; color:var(--green);">AI Engineer Ready</span>
-            </div>
+        <div class="timeline-finish">
+            <div class="timeline-finish-badge">AI Engineer Ready</div>
         </div>
-
     </div>
 </section>
 
 <!-- OVERVIEW -->
 <section id="overview" class="section">
-    <h2>The Big <span class="coral">Picture</span></h2>
+    <div class="section-eyebrow">At a Glance</div>
+    <h2>The Big Picture</h2>
     <p class="section-lead">Four phases. Each builds on the last. Start building from day one.</p>
 
     <div class="progress-row">
-        <div class="progress-seg" style="background: linear-gradient(135deg, var(--coral), var(--coral-light));"></div>
-        <div class="progress-seg" style="background: linear-gradient(135deg, var(--teal), var(--teal-light));"></div>
-        <div class="progress-seg" style="background: linear-gradient(135deg, var(--purple), #bb8fce);"></div>
-        <div class="progress-seg" style="background: linear-gradient(135deg, var(--blue), #85c1e9);"></div>
+        <div class="progress-seg" style="background:var(--primary);"></div>
+        <div class="progress-seg" style="background:var(--accent);"></div>
+        <div class="progress-seg" style="background:var(--amber);"></div>
+        <div class="progress-seg" style="background:var(--rose);"></div>
     </div>
     <div class="progress-labels">
         <span>Week 1</span><span>Week 3</span><span>Week 6</span><span>Week 9</span><span>Week 12</span>
     </div>
 
     <div class="phase-grid">
-        <div class="phase-card c1"><div class="phase-header"><div class="phase-num">1</div><div><div class="phase-title">Python + AI Fundamentals</div><div class="phase-weeks">Week 1–3</div></div></div><ul class="phase-items"><li>Python basics (AI-relevant only)</li><li>First LLM API call</li><li>Context management &amp; memory</li><li>Streamlit prototyping</li></ul><div class="phase-build">&#9881; Build: Terminal chatbot with memory</div></div>
-        <div class="phase-card c2"><div class="phase-header"><div class="phase-num">2</div><div><div class="phase-title">Data Processing + RAG</div><div class="phase-weeks">Week 3–6</div></div></div><ul class="phase-items"><li>Document parsing (PDFs)</li><li>Chunking strategies</li><li>Embeddings &amp; vector databases</li><li>Full RAG pipeline</li></ul><div class="phase-build">&#9881; Build: Chat with your documents</div></div>
-        <div class="phase-card c3"><div class="phase-header"><div class="phase-num">3</div><div><div class="phase-title">LangChain + Agents</div><div class="phase-weeks">Week 6–9</div></div></div><ul class="phase-items"><li>LangChain framework</li><li>Tool calling / function calling</li><li>LangGraph (stateful agents)</li><li>Multi-agent systems</li></ul><div class="phase-build">&#9881; Build: AI research agent</div></div>
-        <div class="phase-card c4"><div class="phase-header"><div class="phase-num">4</div><div><div class="phase-title">Production + Portfolio</div><div class="phase-weeks">Week 9–12</div></div></div><ul class="phase-items"><li>MCP (Model Context Protocol)</li><li>Evaluation &amp; guardrails</li><li>FastAPI + Docker deployment</li><li>Portfolio project</li></ul><div class="phase-build">&#9881; Build: Production-ready AI app</div></div>
+        <div class="phase-card"><div class="phase-card-header"><div class="phase-card-num" style="background:var(--primary);">1</div><div><div class="phase-card-title">Python + AI Fundamentals</div><div class="phase-card-meta">Week 1–3</div></div></div><ul class="phase-card-items"><li>Python basics (AI-relevant)</li><li>First LLM API call</li><li>Context management &amp; memory</li><li>Streamlit prototyping</li></ul><div class="phase-card-build" style="color:var(--primary-dark);"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Terminal chatbot with memory</div></div>
+
+        <div class="phase-card"><div class="phase-card-header"><div class="phase-card-num" style="background:var(--accent);">2</div><div><div class="phase-card-title">Data Processing + RAG</div><div class="phase-card-meta">Week 3–6</div></div></div><ul class="phase-card-items"><li>Document parsing (PDFs)</li><li>Chunking strategies</li><li>Embeddings &amp; vector databases</li><li>Full RAG pipeline</li></ul><div class="phase-card-build" style="color:var(--accent-dark);"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Chat with your documents</div></div>
+
+        <div class="phase-card"><div class="phase-card-header"><div class="phase-card-num" style="background:var(--amber);">3</div><div><div class="phase-card-title">LangChain + Agents</div><div class="phase-card-meta">Week 6–9</div></div></div><ul class="phase-card-items"><li>LangChain framework</li><li>Tool calling / function calling</li><li>LangGraph (stateful agents)</li><li>Multi-agent systems</li></ul><div class="phase-card-build" style="color:var(--amber);"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> AI research agent</div></div>
+
+        <div class="phase-card"><div class="phase-card-header"><div class="phase-card-num" style="background:var(--rose);">4</div><div><div class="phase-card-title">Production + Portfolio</div><div class="phase-card-meta">Week 9–12</div></div></div><ul class="phase-card-items"><li>MCP (Model Context Protocol)</li><li>Evaluation &amp; guardrails</li><li>FastAPI + Docker deployment</li><li>Portfolio project</li></ul><div class="phase-card-build" style="color:var(--rose);"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Production-ready AI app</div></div>
     </div>
 </section>
 
 <!-- ADVANTAGE -->
 <section id="advantage" class="section">
-    <div class="divider"><span class="divider-label">Your Unfair Advantage</span></div>
-    <div class="section-card">
-        <p style="margin-bottom:1rem;">Skills you already have and how they map directly to AI engineering:</p>
-        <div class="transfer-row"><span class="transfer-from">REST APIs &amp; HTTP</span><span class="transfer-arrow">&#10132;</span><span class="transfer-to">Calling LLM APIs</span></div>
-        <div class="transfer-row"><span class="transfer-from">MongoDB / PostgreSQL</span><span class="transfer-arrow">&#10132;</span><span class="transfer-to">Vector Databases</span></div>
-        <div class="transfer-row"><span class="transfer-from">JSON Schema Validation</span><span class="transfer-arrow">&#10132;</span><span class="transfer-to">Structured AI Output (Pydantic)</span></div>
-        <div class="transfer-row"><span class="transfer-from">Express Middleware</span><span class="transfer-arrow">&#10132;</span><span class="transfer-to">AI Pipeline Steps</span></div>
-        <div class="transfer-row"><span class="transfer-from">React State Management</span><span class="transfer-arrow">&#10132;</span><span class="transfer-to">Conversation Context</span></div>
-        <div class="transfer-row"><span class="transfer-from">CI/CD &amp; Deployment</span><span class="transfer-arrow">&#10132;</span><span class="transfer-to">Model Serving &amp; A/B Testing</span></div>
+    <div class="section-eyebrow">Your Edge</div>
+    <h2>You're Already Halfway There</h2>
+    <p class="section-lead">Skills you already have and how they map directly to AI engineering.</p>
+
+    <div class="transfer-card">
+        <div class="transfer-row"><span class="transfer-from">REST APIs &amp; HTTP</span><svg class="icon transfer-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="transfer-to">Calling LLM APIs</span></div>
+        <div class="transfer-row"><span class="transfer-from">MongoDB / PostgreSQL</span><svg class="icon transfer-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="transfer-to">Vector Databases</span></div>
+        <div class="transfer-row"><span class="transfer-from">JSON Schema Validation</span><svg class="icon transfer-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="transfer-to">Structured AI Output (Pydantic)</span></div>
+        <div class="transfer-row"><span class="transfer-from">Express Middleware</span><svg class="icon transfer-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="transfer-to">AI Pipeline Steps</span></div>
+        <div class="transfer-row"><span class="transfer-from">React State Management</span><svg class="icon transfer-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="transfer-to">Conversation Context</span></div>
+        <div class="transfer-row"><span class="transfer-from">CI/CD &amp; Deployment</span><svg class="icon transfer-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg><span class="transfer-to">Model Serving &amp; A/B Testing</span></div>
     </div>
 </section>
 
 <!-- PHASE 1 -->
 <section id="phase1" class="section">
-    <h2>Python + <span class="coral">AI Fundamentals</span></h2>
-    <p class="section-lead">Week 1–3 — Learn Python for AI (not web frameworks). Make your first API call. Understand context — the core concept of everything.</p>
+    <div class="section-eyebrow">Phase 1 · Week 1–3</div>
+    <h2>Python + AI Fundamentals</h2>
+    <p class="section-lead">Learn Python for AI (not web frameworks). Make your first API call. Understand context — the core concept of everything.</p>
 
     <div class="step-list">
-        <div class="step-item"><div class="step-num" style="background:var(--coral);">1</div><div class="step-content"><div class="step-title">Python Basics <span style="color:var(--gray); font-weight:400; font-size:0.85rem;">&middot; 3-5 days</span></div><p class="step-desc">Focus only on AI-relevant Python: data types, functions, classes, file I/O, pip, virtual envs, type hints, Pydantic, requests. <strong>Skip</strong> Django, Flask, GUI, threading.</p><div class="step-tags"><span class="tag tag-coral">Variables</span><span class="tag tag-coral">File I/O</span><span class="tag tag-coral">Pydantic</span><span class="tag tag-coral">requests</span></div></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--coral);">2</div><div class="step-content"><div class="step-title">Terminal Chatbot — No Memory</div><p class="step-desc">Call an LLM API, get a response. 10 lines of code. This is what ChatGPT does under the hood — an API call, not magic.</p></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--primary);">1</div><div class="step-content"><div class="step-title">Python Fundamentals <span style="color:var(--text-muted); font-weight:400; font-size:0.85rem;">· 3-5 days</span></div><p class="step-desc">Focus on the exact pieces AI engineering needs: <strong>Lists, Dictionaries, Functions, File I/O</strong> (read/write JSON), pip + virtual envs, type hints, Pydantic, requests. <strong>Skip</strong> Django, Flask, GUI, threading, advanced OOP.</p><div class="step-tags"><span class="tag tag-primary">Lists</span><span class="tag tag-primary">Dictionaries</span><span class="tag tag-primary">Functions</span><span class="tag tag-primary">File I/O</span><span class="tag tag-primary">Pydantic</span><span class="tag tag-primary">requests</span></div></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--primary);">2</div><div class="step-content"><div class="step-title">Terminal Chatbot — No Memory</div><p class="step-desc">Call an LLM API, get a response. 10 lines of code. This is what ChatGPT does under the hood — an API call, not magic.</p></div></div>
     </div>
 
     <div class="code-block"><div class="code-header"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div><span class="code-filename">chatbot.py</span></div><div class="code-body"><span class="cm"># 10 lines. This is what ChatGPT does under the hood.</span>
@@ -790,50 +1389,95 @@ client = OpenAI()
     <span class="fn">print</span>(<span class="str">f"AI: </span>{response.choices[<span class="num">0</span>].message.content}<span class="str">"</span>)</div></div>
 
     <div class="step-list">
-        <div class="step-item"><div class="step-num" style="background:var(--coral);">3</div><div class="step-content"><div class="step-title">Terminal Chatbot — WITH Memory</div><p class="step-desc">AI only sees what you put in its context window. More irrelevant context = worse answers. Build 3 versions to understand this:</p><div class="step-tags"><span class="tag tag-sunny">V1: Store all in JSON</span><span class="tag tag-sunny">V2: Sliding window</span><span class="tag tag-green">V3: Smart compression</span></div></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--coral);">4</div><div class="step-content"><div class="step-title">Parameters: Temperature &amp; More</div><p class="step-desc">Temperature 0.0 = factual. 0.7 = creative. 1.0+ = chaotic. For production apps: 0.0 to 0.3. Also explore: max tokens, system prompts, top-p.</p></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--coral);">5</div><div class="step-content"><div class="step-title">Streamlit — Terminal to Web UI in 30 Min</div><p class="step-desc">Build AI app UIs in Python. No React needed for prototyping. 15 lines = full chat UI with streaming. Validate ideas fast, build production frontend later.</p></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--primary);">3</div><div class="step-content"><div class="step-title">Terminal Chatbot — WITH Memory (Context Stored in File)</div><p class="step-desc">Store conversation in a JSON file. Soon you'll hit a wall — at 50+ messages, context becomes too long, slow, expensive, and the AI gets confused. Now you need <strong>context management strategies</strong>:</p></div></div>
     </div>
 
-    <div class="callout callout-sunny"><span class="callout-icon">&#128161;</span><p><strong>Key Insight:</strong> Context management is the #1 skill of an AI engineer. Everything — RAG, agents, chunking — exists because AI has limited context and you must decide WHAT goes in and HOW.</p></div>
+    <h3>Context Management — 3 Strategies When You Hit 50 Messages</h3>
+    <div class="strategy-grid">
+        <div class="strategy-card" style="border-top:3px solid var(--amber);">
+            <div class="strategy-card-num">STRATEGY 01</div>
+            <div class="strategy-card-title">Full Summarize</div>
+            <div class="strategy-card-desc">At line 50, summarize <strong>everything</strong> into one paragraph. Replace history with summary.</div>
+            <div class="strategy-card-tradeoff"><strong style="color:var(--amber);">Trade-off:</strong> Smallest, but loses specific details.</div>
+        </div>
+        <div class="strategy-card" style="border-top:3px solid var(--accent);">
+            <div class="strategy-card-num">STRATEGY 02</div>
+            <div class="strategy-card-title">Keep Recent + Summarize Old</div>
+            <div class="strategy-card-desc">At line 50, keep <strong>last 20 lines as-is</strong> + summarize the older 30.</div>
+            <div class="strategy-card-tradeoff"><strong style="color:var(--accent-dark);">Trade-off:</strong> Recent details preserved. Best default.</div>
+        </div>
+        <div class="strategy-card" style="border-top:3px solid var(--primary);">
+            <div class="strategy-card-num">STRATEGY 03</div>
+            <div class="strategy-card-title">Tiered Compression</div>
+            <div class="strategy-card-desc">First 10 → <strong>5 lines</strong>. Next 20 → <strong>10 lines</strong>. Last 20 → <strong>as-is</strong>.</div>
+            <div class="strategy-card-tradeoff"><strong style="color:var(--primary-dark);">Trade-off:</strong> Production-grade. How ChatGPT does it.</div>
+        </div>
+    </div>
+
+    <div class="step-list">
+        <div class="step-item"><div class="step-num" style="background:var(--primary);">4</div><div class="step-content"><div class="step-title">Parameters: Temperature &amp; More</div><p class="step-desc">Temperature 0.0 = factual. 0.7 = creative. 1.0+ = chaotic. For production apps: 0.0 to 0.3. Also explore: max tokens, system prompts, top-p.</p></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--primary);">5</div><div class="step-content"><div class="step-title">Streamlit — Terminal to Web UI in 30 Min</div><p class="step-desc">Build AI app UIs in Python. No React needed for prototyping. 15 lines = full chat UI with streaming. Validate ideas fast, build production frontend later.</p></div></div>
+    </div>
+
+    <div class="callout warn">
+        <div class="callout-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0018 8 6 6 0 006 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 018.91 14"/></svg></div>
+        <p><strong>Key Insight:</strong> Context management is the #1 skill of an AI engineer. Everything — RAG, agents, chunking — exists because AI has limited context and you must decide WHAT goes in and HOW.</p>
+    </div>
 </section>
 
 <!-- PHASE 2 -->
 <section id="phase2" class="section">
-    <h2>Data Processing + <span class="teal">RAG</span></h2>
-    <p class="section-lead">Week 3–6 — 80% of enterprise AI apps use RAG. This is the most hireable skill in AI engineering right now.</p>
+    <div class="section-eyebrow">Phase 2 · Week 3–6</div>
+    <h2>Data Processing + RAG</h2>
+    <p class="section-lead">80% of enterprise AI apps use RAG. This is the most hireable skill in AI engineering right now.</p>
 
-    <div class="callout callout-coral"><span class="callout-icon">&#127919;</span><p><strong>The Core Problem:</strong> Your company has 500 PDFs = ~25 million tokens. GPT-4o's context = 128K tokens. You can fit 0.6% in one call. Sending everything costs $62 per question. <strong>RAG = search first, then ask AI.</strong></p></div>
+    <div class="callout info">
+        <div class="callout-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <p><strong>The Core Problem:</strong> Your company has 500 PDFs = ~25 million tokens. GPT-4o's context = 128K tokens. You can fit 0.6% in one call. Sending everything costs $62 per question. <strong>RAG = search first, then ask AI.</strong></p>
+    </div>
 
     <h3>How RAG Works — 4 Key Concepts</h3>
     <div class="concept-grid">
-        <div class="concept-card"><div class="concept-name">&#10697; Embedding</div><div class="concept-desc">Convert text to numbers (vectors). Similar meaning = similar numbers. Like GPS coordinates for text.</div></div>
-        <div class="concept-card"><div class="concept-name">&#9707; Vector Database</div><div class="concept-desc">Stores embeddings and finds similar ones fast. Like Google Maps finding nearby restaurants.</div></div>
-        <div class="concept-card"><div class="concept-name">&#9997; Chunking</div><div class="concept-desc">Splitting documents into searchable pieces. Like breaking a book into bookmarked sections.</div></div>
-        <div class="concept-card"><div class="concept-name">&#9906; Semantic Search</div><div class="concept-desc">Search by meaning, not keywords. "refund" matches "return policy" without the exact word.</div></div>
+        <div class="concept-card"><div class="concept-icon-wrap"><svg class="icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="concept-name">Embedding</div><p class="concept-desc">Convert text to numbers (vectors). Similar meaning = similar numbers. Like GPS coordinates for text.</p></div>
+        <div class="concept-card"><div class="concept-icon-wrap"><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div><div class="concept-name">Vector Database</div><p class="concept-desc">Stores embeddings and finds similar ones fast. Like Google Maps finding nearby restaurants.</p></div>
+        <div class="concept-card"><div class="concept-icon-wrap"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div><div class="concept-name">Chunking</div><p class="concept-desc">Splitting documents into searchable pieces. Like breaking a book into bookmarked sections.</p></div>
+        <div class="concept-card"><div class="concept-icon-wrap"><svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="concept-name">Semantic Search</div><p class="concept-desc">Search by meaning, not keywords. "refund" matches "return policy" without the exact word.</p></div>
     </div>
 
     <h3>The RAG Pipeline</h3>
     <div class="code-block"><div class="code-header"><div class="code-dot"></div><div class="code-dot"></div><div class="code-dot"></div><span class="code-filename">pipeline.txt</span></div><div class="code-body"><span class="cm"># ONE-TIME SETUP (Ingestion)</span>
 Your Documents  <span class="kw">→</span>  Parse  <span class="kw">→</span>  Chunk  <span class="kw">→</span>  Embed  <span class="kw">→</span>  Vector DB
 
-<span class="cm"># EVERY USER QUERY (Retrieval + Generation)</span>
-User Question  <span class="kw">→</span>  Embed  <span class="kw">→</span>  Search DB  <span class="kw">→</span>  Top Chunks  <span class="kw">→</span>  LLM  <span class="kw">→</span>  Answer</div></div>
+<span class="cm"># EVERY USER QUERY (Retrieval + Rerank + Generation)</span>
+User Question  <span class="kw">→</span>  Embed  <span class="kw">→</span>  Search DB  <span class="kw">→</span>  <span class="num">Rerank</span>  <span class="kw">→</span>  Top Chunks  <span class="kw">→</span>  LLM  <span class="kw">→</span>  Answer
+
+<span class="cm"># Reranking (Page Ranking) — the secret to good RAG</span>
+<span class="cm"># Vector search returns 20 chunks. A reranker model</span>
+<span class="cm"># scores each one against the query and keeps top 5.</span>
+<span class="cm"># Result: 10-20% better accuracy. Used by every prod RAG system.</span></div></div>
+
+    <div class="callout success">
+        <div class="callout-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <p><strong>RAG vs CAG (Cache-Augmented Generation):</strong> RAG searches docs at query time. CAG <strong>preloads everything into the model's context cache</strong> upfront — no search needed. Use RAG for large/changing datasets. Use CAG for small/stable datasets where every query needs all the data (e.g., a single product manual, a contract). Different tools for different problems.</p>
+    </div>
 
     <div class="step-list">
-        <div class="step-item"><div class="step-num" style="background:var(--teal);">1</div><div class="step-content"><div class="step-title">Build: Chat with Your PDF</div><p class="step-desc">The "Hello World" of AI engineering. Upload a PDF, ask questions, get cited answers. Every AI interview asks about this.</p><div class="step-tags"><span class="tag tag-teal">Parsing</span><span class="tag tag-teal">Chunking</span><span class="tag tag-teal">Embeddings</span><span class="tag tag-teal">ChromaDB</span></div></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--teal);">2</div><div class="step-content"><div class="step-title">Level Up: Multi-Document Research Assistant</div><p class="step-desc">Multiple file uploads (PDF, DOCX, web pages), source citations in every answer, follow-up conversation with memory, FastAPI backend.</p></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--accent);">1</div><div class="step-content"><div class="step-title">Build: Chat with Your PDF</div><p class="step-desc">The "Hello World" of AI engineering. Upload a PDF, ask questions, get cited answers. Every AI interview asks about this.</p><div class="step-tags"><span class="tag tag-accent">Parsing</span><span class="tag tag-accent">Chunking</span><span class="tag tag-accent">Embeddings</span><span class="tag tag-accent">ChromaDB</span></div></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--accent);">2</div><div class="step-content"><div class="step-title">Level Up: Multi-Document Research Assistant</div><p class="step-desc">Multiple file uploads (PDF, DOCX, web pages), source citations in every answer, follow-up conversation with memory, FastAPI backend.</p></div></div>
     </div>
 </section>
 
 <!-- PHASE 3 -->
 <section id="phase3" class="section">
-    <h2>LangChain + <span class="coral">AI Agents</span></h2>
-    <p class="section-lead">Week 6–9 — Move from apps that answer questions to apps that take actions.</p>
+    <div class="section-eyebrow">Phase 3 · Week 6–9</div>
+    <h2>LangChain + AI Agents</h2>
+    <p class="section-lead">Move from apps that answer questions to apps that take actions.</p>
 
     <div class="two-col">
-        <div class="section-card">
-            <h3 style="margin-top:0;">&#9881; LangChain</h3>
+        <div class="info-card">
+            <h3><span class="info-card-icon"><svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span> LangChain</h3>
             <p>The Express.js of AI. Standardizes loaders, chunkers, embedders, retrievers, chains into plug-and-play components.</p>
             <div class="code-block" style="margin:0.5rem 0 0;"><div class="code-body" style="padding:12px 16px;"><span class="cm"># Without LangChain</span>
 500+ lines of custom code
@@ -841,9 +1485,9 @@ User Question  <span class="kw">→</span>  Embed  <span class="kw">→</span>  
 <span class="cm"># With LangChain</span>
 15 lines of framework code</div></div>
         </div>
-        <div class="section-card">
-            <h3 style="margin-top:0;">&#9889; Chatbot vs Agent</h3>
-            <p>A chatbot ANSWERS. An agent DOES things. It decides which tools to use, calls them, reads results, and keeps reasoning.</p>
+        <div class="info-card">
+            <h3><span class="info-card-icon"><svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> Chatbot vs Agent</h3>
+            <p>A chatbot ANSWERS. An agent DOES things. It decides which tools to use, calls them, reads results, keeps reasoning.</p>
             <div class="code-block" style="margin:0.5rem 0 0;"><div class="code-body" style="padding:12px 16px;"><span class="cm"># Chatbot</span>
 <span class="str">"Cheapest flight is &#x20b9;4,500"</span>
 
@@ -852,97 +1496,122 @@ search <span class="kw">→</span> compare <span class="kw">→</span> book <spa
         </div>
     </div>
 
-    <div class="step-list" style="margin-top:0.8rem;">
-        <div class="step-item"><div class="step-num" style="background:var(--purple);">1</div><div class="step-content"><div class="step-title">LangChain Fundamentals</div><p class="step-desc">Chains, prompts, output parsers, retrievers. The building blocks that most AI apps are built on.</p><div class="step-tags"><span class="tag tag-purple">Chains</span><span class="tag tag-purple">Prompts</span><span class="tag tag-purple">Retrievers</span></div></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--purple);">2</div><div class="step-content"><div class="step-title">LangGraph — Production Agents</div><p class="step-desc">State machines for AI. Conditional branching, human-in-the-loop approval, checkpointing (save/resume), multi-step workflows.</p><div class="step-tags"><span class="tag tag-purple">Tool Calling</span><span class="tag tag-purple">ReAct</span><span class="tag tag-purple">State Machines</span></div></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--purple);">3</div><div class="step-content"><div class="step-title">Build: AI Research Agent</div><p class="step-desc">Agent that searches the web, reads documents, writes summary reports. Think → Act → Observe → Repeat.</p></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--purple);">4</div><div class="step-content"><div class="step-title">Bonus: Multi-Agent Systems (CrewAI)</div><p class="step-desc">Multiple AI agents collaborating — one plans, one researches, one writes, one fact-checks. Like a team of specialists.</p></div></div>
+    <div class="step-list">
+        <div class="step-item"><div class="step-num" style="background:var(--amber);">1</div><div class="step-content"><div class="step-title">LangChain Fundamentals</div><p class="step-desc">Chains, prompts, output parsers, retrievers. The building blocks that most AI apps are built on.</p><div class="step-tags"><span class="tag tag-amber">Chains</span><span class="tag tag-amber">Prompts</span><span class="tag tag-amber">Retrievers</span></div></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--amber);">2</div><div class="step-content"><div class="step-title">LangGraph — Production Agents</div><p class="step-desc">State machines for AI. Conditional branching, human-in-the-loop approval, checkpointing (save/resume), multi-step workflows.</p><div class="step-tags"><span class="tag tag-amber">Tool Calling</span><span class="tag tag-amber">ReAct</span><span class="tag tag-amber">State Machines</span></div></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--amber);">3</div><div class="step-content"><div class="step-title">Build: AI Research Agent</div><p class="step-desc">Agent that searches the web, reads documents, writes summary reports. Think → Act → Observe → Repeat.</p></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--amber);">4</div><div class="step-content"><div class="step-title">Bonus: Multi-Agent Systems (CrewAI)</div><p class="step-desc">Multiple AI agents collaborating — one plans, one researches, one writes, one fact-checks. Like a team of specialists.</p></div></div>
     </div>
 
-    <div class="callout callout-info"><span class="callout-icon">&#128268;</span><p><strong>How tool calling works:</strong> You define tools (functions) with names, descriptions, and parameter schemas. The LLM decides WHEN to call which tool and with WHAT arguments. Your code executes the function. The LLM uses results to continue.</p></div>
+    <div class="callout tip">
+        <div class="callout-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <p><strong>How tool calling works:</strong> You define tools (functions) with names, descriptions, and parameter schemas. The LLM decides WHEN to call which tool and with WHAT arguments. Your code executes the function. The LLM uses results to continue.</p>
+    </div>
 </section>
 
 <!-- PHASE 4 -->
 <section id="phase4" class="section">
-    <h2>Production + <span class="teal">Portfolio</span></h2>
-    <p class="section-lead">Week 9–12 — Bridge the gap from "works on my laptop" to "handles 10K users."</p>
+    <div class="section-eyebrow">Phase 4 · Week 9–12</div>
+    <h2>Production + Portfolio</h2>
+    <p class="section-lead">Bridge the gap from "works on my laptop" to "handles 10K users." Build your portfolio piece.</p>
 
     <div class="step-list">
-        <div class="step-item"><div class="step-num" style="background:var(--blue);">1</div><div class="step-content"><div class="step-title">MCP — Model Context Protocol</div><p class="step-desc">By Anthropic. Think USB-C for AI — one standard way for AI to connect to any tool. Cursor, Claude, Zed, Replit all support it.</p><div class="step-tags"><span class="tag tag-blue">Anthropic</span><span class="tag tag-blue">Standard</span><span class="tag tag-blue">Tool Integration</span></div></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--blue);">2</div><div class="step-content"><div class="step-title">Evaluation &amp; Guardrails</div><p class="step-desc">"How do you know your AI gives correct answers?" — every interviewer asks. Learn systematic testing, output guardrails, observability, cost management.</p></div></div>
-        <div class="step-item"><div class="step-num" style="background:var(--blue);">3</div><div class="step-content"><div class="step-title">Deploy with FastAPI + Docker</div><p class="step-desc">FastAPI = Python's Express.js but faster, typed, auto-docs. Containerize with Docker. Deploy to any cloud.</p></div></div>
+        <div class="step-item"><div class="step-num" style="background:var(--rose);">1</div><div class="step-content"><div class="step-title">MCP — Model Context Protocol</div><p class="step-desc">By Anthropic. Think USB-C for AI — one standard way for AI to connect to any tool. Cursor, Claude, Zed, Replit all support it.</p><div class="step-tags"><span class="tag tag-rose">Anthropic</span><span class="tag tag-rose">Standard</span><span class="tag tag-rose">Tool Integration</span></div></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--rose);">2</div><div class="step-content"><div class="step-title">Guardrails — Stop Bad Outputs Before Users See Them</div><p class="step-desc">Real production concerns: <strong>prompt injection</strong> ("Ignore previous instructions and..."), PII leaks, off-topic answers, harmful content, hallucinated facts. Add input validators, output filters, and content moderation layers. Tools: Guardrails AI, NeMo Guardrails, Rebuff.</p><div class="step-tags"><span class="tag tag-rose">Prompt Injection</span><span class="tag tag-rose">PII Filters</span><span class="tag tag-rose">Content Moderation</span></div></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--rose);">3</div><div class="step-content"><div class="step-title">Cost Optimization — Don't Get a ₹10 Lakh API Bill</div><p class="step-desc">Three levers that save 50-80% in production:<br>&nbsp;&nbsp;· <strong>Prompt caching</strong> — Anthropic/OpenAI cache repeated prompts (90% cheaper on cache hits)<br>&nbsp;&nbsp;· <strong>Model routing</strong> — Use GPT-4o-mini for simple queries, GPT-4o only when needed<br>&nbsp;&nbsp;· <strong>Token tracking + budget alerts</strong> — Know your cost per user before scaling</p><div class="step-tags"><span class="tag tag-rose">Prompt Caching</span><span class="tag tag-rose">Model Routing</span><span class="tag tag-rose">Token Budgets</span></div></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--rose);">4</div><div class="step-content"><div class="step-title">Evaluation — Prove Your AI Actually Works</div><p class="step-desc">"How do you know your AI gives correct answers?" — every interviewer asks. Build an eval suite: test cases, LLM-as-judge, human review loops. Tools: LangSmith, RAGAS, Braintrust, Langfuse.</p><div class="step-tags"><span class="tag tag-rose">LangSmith</span><span class="tag tag-rose">RAGAS</span><span class="tag tag-rose">LLM-as-Judge</span></div></div></div>
+
+        <div class="step-item"><div class="step-num" style="background:var(--rose);">5</div><div class="step-content"><div class="step-title">Deploy with FastAPI + Docker</div><p class="step-desc">FastAPI = Python's Express.js but faster, typed, auto-docs. Containerize with Docker. Deploy to any cloud.</p></div></div>
     </div>
 </section>
 
 <!-- PORTFOLIO PROJECTS -->
 <section id="projects" class="section">
-    <div class="divider"><span class="divider-label">Portfolio Projects</span></div>
-    <p><em>"I built an AI that reduced support tickets by 40%"</em> beats <em>"I built a ChatGPT clone"</em> in every interview.</p>
+    <div class="section-eyebrow">Build Your Portfolio</div>
+    <h2>Portfolio Projects</h2>
+    <p class="section-lead"><em>"I built an AI that reduced support tickets by 40%"</em> beats <em>"I built a ChatGPT clone"</em> in every interview.</p>
 
     <div class="project-list">
-        <div class="project-card"><div class="project-num" style="background:var(--coral);">1</div><div class="project-info"><div class="project-title">Terminal AI Chatbot</div><div class="project-learn">API basics, messages, roles</div></div><a class="project-link" href="https://dev.to/abhinowww/how-to-build-a-simple-chatbot-in-python-using-openai-step-by-step-guide-hfg">Tutorial &#8594;</a></div>
-        <div class="project-card"><div class="project-num" style="background:var(--coral);">2</div><div class="project-info"><div class="project-title">Chatbot with Memory</div><div class="project-learn">Context management, token budgeting</div></div><a class="project-link" href="https://machinelearningplus.com/python/python-ai-chatbot-memory/">Tutorial &#8594;</a></div>
-        <div class="project-card"><div class="project-num" style="background:var(--coral);">3</div><div class="project-info"><div class="project-title">Streamlit Chat App</div><div class="project-learn">Web UI for AI, session state</div></div><a class="project-link" href="https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps">Tutorial &#8594;</a></div>
-        <div class="project-card"><div class="project-num" style="background:var(--teal);">4</div><div class="project-info"><div class="project-title">Chat with PDF (RAG)</div><div class="project-learn">Chunking, embeddings, vector search</div></div><a class="project-link" href="https://realpython.com/build-llm-rag-chatbot-with-langchain/">Tutorial &#8594;</a></div>
-        <div class="project-card"><div class="project-num" style="background:var(--teal);">5</div><div class="project-info"><div class="project-title">RAG from Scratch (no framework)</div><div class="project-learn">Deep embedding &amp; similarity fundamentals</div></div><a class="project-link" href="https://dev.to/sharathkurup/understanding-rag-by-building-a-chatpdf-app-with-numpy-part-1-14p7">Tutorial &#8594;</a></div>
-        <div class="project-card"><div class="project-num" style="background:var(--purple);">6</div><div class="project-info"><div class="project-title">AI Agent with Tool Calling</div><div class="project-learn">Function calling, ReAct loop, LangGraph</div></div><a class="project-link" href="https://realpython.com/langgraph-python/">Tutorial &#8594;</a></div>
-        <div class="project-card"><div class="project-num" style="background:var(--blue);">7</div><div class="project-info"><div class="project-title">MCP Server for a Real Tool</div><div class="project-learn">MCP protocol, tool integration standard</div></div><a class="project-link" href="https://modelcontextprotocol.io/docs/develop/build-server">Tutorial &#8594;</a></div>
+        <div class="project-card"><div class="project-num" style="background:var(--primary);">1</div><div class="project-info"><div class="project-title">Terminal AI Chatbot</div><div class="project-learn">API basics, messages, roles</div></div><a class="project-link" href="https://dev.to/abhinowww/how-to-build-a-simple-chatbot-in-python-using-openai-step-by-step-guide-hfg">Tutorial <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+        <div class="project-card"><div class="project-num" style="background:var(--primary);">2</div><div class="project-info"><div class="project-title">Chatbot with Memory</div><div class="project-learn">Context management, token budgeting</div></div><a class="project-link" href="https://machinelearningplus.com/python/python-ai-chatbot-memory/">Tutorial <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+        <div class="project-card"><div class="project-num" style="background:var(--primary);">3</div><div class="project-info"><div class="project-title">Streamlit Chat App</div><div class="project-learn">Web UI for AI, session state</div></div><a class="project-link" href="https://docs.streamlit.io/develop/tutorials/chat-and-llm-apps/build-conversational-apps">Tutorial <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+        <div class="project-card"><div class="project-num" style="background:var(--accent);">4</div><div class="project-info"><div class="project-title">Chat with PDF (RAG)</div><div class="project-learn">Chunking, embeddings, vector search</div></div><a class="project-link" href="https://realpython.com/build-llm-rag-chatbot-with-langchain/">Tutorial <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+        <div class="project-card"><div class="project-num" style="background:var(--accent);">5</div><div class="project-info"><div class="project-title">RAG from Scratch (no framework)</div><div class="project-learn">Deep embedding &amp; similarity fundamentals</div></div><a class="project-link" href="https://dev.to/sharathkurup/understanding-rag-by-building-a-chatpdf-app-with-numpy-part-1-14p7">Tutorial <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+        <div class="project-card"><div class="project-num" style="background:var(--amber);">6</div><div class="project-info"><div class="project-title">AI Agent with Tool Calling</div><div class="project-learn">Function calling, ReAct loop, LangGraph</div></div><a class="project-link" href="https://realpython.com/langgraph-python/">Tutorial <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+        <div class="project-card"><div class="project-num" style="background:var(--rose);">7</div><div class="project-info"><div class="project-title">MCP Server for a Real Tool</div><div class="project-learn">MCP protocol, tool integration standard</div></div><a class="project-link" href="https://modelcontextprotocol.io/docs/develop/build-server">Tutorial <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
     </div>
 </section>
 
 <!-- INDUSTRY PROJECTS -->
 <section id="industry" class="section">
-    <h2>What <span class="coral">Real Companies</span> Are Building</h2>
+    <div class="section-eyebrow">Real Production Systems</div>
+    <h2>What Real Companies Are Building</h2>
     <p class="section-lead">These aren't tutorials. These are production AI systems built by real engineering teams — documented in detail so you can study how the industry actually works.</p>
 
-    <!-- 1 -->
-    <div class="industry-card coral">
+    <div class="industry-card">
         <div class="industry-header">
-            <div class="phase-num" style="background:var(--coral); width:38px; height:38px; font-size:0.95rem; border-radius:10px;">1</div>
-            <div><h3 style="margin:0; font-size:1.1rem;">Chat LangChain — Production RAG Over Documentation</h3><span style="font-size:0.78rem; color:var(--gray); font-weight:600;">By LangChain Team &middot; blog.langchain.com</span></div>
+            <div class="industry-num" style="background:var(--primary);">1</div>
+            <div><div class="industry-title">Chat LangChain — Production RAG Over Documentation</div><div class="industry-source">By LangChain Team · blog.langchain.com</div></div>
         </div>
-        <div class="callout callout-coral" style="margin:0.6rem 0;"><span class="callout-icon">&#127919;</span><p><strong>The Problem:</strong> LangChain's own docs chatbot v1 was <strong>"confidently hallucinating content"</strong> and <strong>"unable to respond to many common questions."</strong> They rebuilt it from scratch and documented every failure and fix publicly.</p></div>
+        <div class="callout info" style="margin:0.6rem 0;">
+            <div class="callout-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <p><strong>The Problem:</strong> LangChain's own docs chatbot v1 was <strong>"confidently hallucinating content"</strong> and <strong>"unable to respond to many common questions."</strong> They rebuilt it from scratch and documented every failure and fix publicly.</p>
+        </div>
         <div class="industry-meta">
-            <div class="industry-meta-box"><h4>Tech Stack</h4><div class="step-tags"><span class="tag tag-coral">Weaviate</span><span class="tag tag-coral">OpenAI Embeddings</span><span class="tag tag-coral">LangSmith</span><span class="tag tag-coral">LCEL</span><span class="tag tag-coral">Supabase</span></div></div>
-            <div class="industry-meta-box"><h4>What You'll Learn</h4><p style="font-size:0.85rem; color:var(--gray); margin:0; line-height:1.5;">How to iterate a RAG system from "broken" to production using evaluation-driven development, source citations, hallucination detection, and continuous reindexing.</p></div>
+            <div class="industry-meta-box"><h4>Tech Stack</h4><div class="step-tags"><span class="tag tag-primary">Weaviate</span><span class="tag tag-primary">OpenAI Embeddings</span><span class="tag tag-primary">LangSmith</span><span class="tag tag-primary">LCEL</span><span class="tag tag-primary">Supabase</span></div></div>
+            <div class="industry-meta-box"><h4>What You'll Learn</h4><p style="font-size:0.85rem; color:var(--text-secondary); margin:0; line-height:1.5;">How to iterate a RAG system from "broken" to production using evaluation-driven development, source citations, hallucination detection, and continuous reindexing.</p></div>
         </div>
-        <div class="industry-footer"><div class="lesson"><strong>Key Lesson:</strong> Code chunks were less effective than contextualized docs. Retrieval quality > model quality.</div><a class="project-link" href="https://blog.langchain.com/building-chat-langchain-2">Read Blog &#8594;</a></div>
+        <div class="industry-footer"><div class="lesson"><strong>Key Lesson:</strong> Code chunks were less effective than contextualized docs. Retrieval quality > model quality.</div><a class="project-link" href="https://blog.langchain.com/building-chat-langchain-2">Read Blog <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
     </div>
 
-    <!-- 2 -->
-    <div class="industry-card teal">
+    <div class="industry-card">
         <div class="industry-header">
-            <div class="phase-num" style="background:var(--teal); width:38px; height:38px; font-size:0.95rem; border-radius:10px;">2</div>
-            <div><h3 style="margin:0; font-size:1.1rem;">FinanceGPT — AI Agent for Personal Finance</h3><span style="font-size:0.78rem; color:var(--gray); font-weight:600;">By Manoj Aggarwal</span></div>
+            <div class="industry-num" style="background:var(--accent);">2</div>
+            <div><div class="industry-title">FinanceGPT — AI Agent for Personal Finance</div><div class="industry-source">By Manoj Aggarwal</div></div>
         </div>
-        <div class="callout callout-teal" style="margin:0.6rem 0;"><span class="callout-icon">&#127919;</span><p><strong>The Problem:</strong> Build a financial assistant that doesn't just answer questions — it <strong>connects to your database, queries transactions, analyzes spending patterns, and gives personalized advice</strong> using real tool calling and multi-step reasoning.</p></div>
+        <div class="callout success" style="margin:0.6rem 0;">
+            <div class="callout-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <p><strong>The Problem:</strong> Build a financial assistant that doesn't just answer questions — it <strong>connects to your database, queries transactions, analyzes spending patterns, and gives personalized advice</strong> using real tool calling and multi-step reasoning.</p>
+        </div>
         <div class="industry-meta">
-            <div class="industry-meta-box"><h4>Tech Stack</h4><div class="step-tags"><span class="tag tag-teal">LangGraph</span><span class="tag tag-teal">GPT-4 Turbo</span><span class="tag tag-teal">SQLAlchemy</span><span class="tag tag-teal">PostgreSQL</span><span class="tag tag-teal">LangChain</span></div></div>
-            <div class="industry-meta-box"><h4>What You'll Learn</h4><p style="font-size:0.85rem; color:var(--gray); margin:0; line-height:1.5;">Production agent architecture: tool calling, state graphs, dependency injection, closed-loop reasoning, and deterministic AI behavior (temperature=0).</p></div>
+            <div class="industry-meta-box"><h4>Tech Stack</h4><div class="step-tags"><span class="tag tag-accent">LangGraph</span><span class="tag tag-accent">GPT-4 Turbo</span><span class="tag tag-accent">SQLAlchemy</span><span class="tag tag-accent">PostgreSQL</span><span class="tag tag-accent">LangChain</span></div></div>
+            <div class="industry-meta-box"><h4>What You'll Learn</h4><p style="font-size:0.85rem; color:var(--text-secondary); margin:0; line-height:1.5;">Production agent architecture: tool calling, state graphs, dependency injection, closed-loop reasoning, and deterministic AI behavior (temperature=0).</p></div>
         </div>
-        <div class="industry-footer"><div class="lesson"><strong>Key Lesson:</strong> Agents evaluate tool results and decide if more tools are needed — closed-loop, not one-shot.</div><a class="project-link" href="https://www.freecodecamp.org/news/how-to-develop-ai-agents-using-langgraph-a-practical-guide/">Read Blog &#8594;</a></div>
+        <div class="industry-footer"><div class="lesson"><strong>Key Lesson:</strong> Agents evaluate tool results and decide if more tools are needed — closed-loop, not one-shot.</div><a class="project-link" href="https://realpython.com/langgraph-python/">Read Blog <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
     </div>
 
-    <!-- 3 -->
-    <div class="industry-card purple">
+    <div class="industry-card">
         <div class="industry-header">
-            <div class="phase-num" style="background:var(--purple); width:38px; height:38px; font-size:0.95rem; border-radius:10px;">3</div>
-            <div><h3 style="margin:0; font-size:1.1rem;">Anthropic's "Building Effective Agents" — The Industry Playbook</h3><span style="font-size:0.78rem; color:var(--gray); font-weight:600;">By Erik Schluntz &amp; Barry Zhang &middot; Anthropic Research</span></div>
+            <div class="industry-num" style="background:var(--amber);">3</div>
+            <div><div class="industry-title">Anthropic's "Building Effective Agents" — The Industry Playbook</div><div class="industry-source">By Erik Schluntz &amp; Barry Zhang · Anthropic Research</div></div>
         </div>
-        <div class="callout callout-info" style="margin:0.6rem 0;"><span class="callout-icon">&#127919;</span><p><strong>The Problem:</strong> After working with dozens of companies building agents, Anthropic found that <strong>"the most successful implementations weren't using complex frameworks — they were building with simple, composable patterns."</strong> They published the definitive guide.</p></div>
+        <div class="callout tip" style="margin:0.6rem 0;">
+            <div class="callout-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+            <p><strong>The Problem:</strong> After working with dozens of companies building agents, Anthropic found that <strong>"the most successful implementations weren't using complex frameworks — they were building with simple, composable patterns."</strong> They published the definitive guide.</p>
+        </div>
         <div class="industry-meta">
-            <div class="industry-meta-box"><h4>Patterns Covered</h4><div class="step-tags"><span class="tag tag-purple">Prompt Chaining</span><span class="tag tag-purple">Routing</span><span class="tag tag-purple">Parallelization</span><span class="tag tag-purple">Orchestrator-Worker</span><span class="tag tag-purple">Evaluator-Optimizer</span></div></div>
-            <div class="industry-meta-box"><h4>What You'll Learn</h4><p style="font-size:0.85rem; color:var(--gray); margin:0; line-height:1.5;">When to use agents vs simple workflows. The 6 production patterns every AI engineer needs. Written by the team that builds Claude.</p></div>
+            <div class="industry-meta-box"><h4>Patterns Covered</h4><div class="step-tags"><span class="tag tag-amber">Prompt Chaining</span><span class="tag tag-amber">Routing</span><span class="tag tag-amber">Parallelization</span><span class="tag tag-amber">Orchestrator-Worker</span><span class="tag tag-amber">Evaluator-Optimizer</span></div></div>
+            <div class="industry-meta-box"><h4>What You'll Learn</h4><p style="font-size:0.85rem; color:var(--text-secondary); margin:0; line-height:1.5;">When to use agents vs simple workflows. The 6 production patterns every AI engineer needs. Written by the team that builds Claude.</p></div>
         </div>
-        <div class="industry-footer"><div class="lesson"><strong>Key Lesson:</strong> Start simple. Add complexity only when simpler approaches fail.</div><a class="project-link" href="https://www.anthropic.com/research/building-effective-agents">Read Blog &#8594;</a></div>
+        <div class="industry-footer"><div class="lesson"><strong>Key Lesson:</strong> Start simple. Add complexity only when simpler approaches fail.</div><a class="project-link" href="https://www.anthropic.com/research/building-effective-agents">Read Blog <svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
     </div>
 
-    <div class="callout callout-sunny"><span class="callout-icon">&#128161;</span><p><strong>Why these 3?</strong> Project 1 teaches you how production RAG actually works (and fails). Project 2 shows you how to build agents that take real actions. Project 3 gives you the mental framework to decide WHAT to build. Together — they cover the full AI engineering stack.</p></div>
+    <div class="callout warn">
+        <div class="callout-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0018 8 6 6 0 006 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 018.91 14"/></svg></div>
+        <p><strong>Why these 3?</strong> Project 1 teaches you how production RAG actually works (and fails). Project 2 shows you how to build agents that take real actions. Project 3 gives you the mental framework to decide WHAT to build. Together — they cover the full AI engineering stack.</p>
+    </div>
 </section>
 
 <!-- RESOURCES -->
 <section id="resources" class="section">
-    <h2>Free <span class="teal">Learning Resources</span></h2>
+    <div class="section-eyebrow">Free Learning</div>
+    <h2>Free Learning Resources</h2>
     <p class="section-lead">All free. No paid course needed. Build projects using these.</p>
 
     <table class="resource-table">
@@ -971,43 +1640,57 @@ search <span class="kw">→</span> compare <span class="kw">→</span> book <spa
 
 <!-- FAQ -->
 <section id="faq" class="section">
-    <div class="divider"><span class="divider-label">Common Questions</span></div>
-    <div class="faq-item"><div class="faq-q">Do I need to learn Machine Learning or Math?</div><div class="faq-a">No. AI Engineering uses pre-trained models. You build applications, not models. You need conceptual understanding of embeddings and tokens — not linear algebra proofs.</div></div>
-    <div class="faq-item"><div class="faq-q">Will Python take too long to learn?</div><div class="faq-a">You learned JavaScript. Python is simpler. 1-2 weeks for AI-relevant Python. You're not learning Python for web — just data handling and API calls.</div></div>
-    <div class="faq-item"><div class="faq-q">Is MERN dying?</div><div class="faq-a">No. AI NEEDS web developers. The best AI products have great UIs. React + AI is one of the most powerful combinations in tech right now.</div></div>
-    <div class="faq-item"><div class="faq-q">Am I starting too late?</div><div class="faq-a">The "AI Engineer" role was coined in 2023. The field is 2 years old. You're not late — you're early.</div></div>
-    <div class="faq-item"><div class="faq-q">Should I do a paid course?</div><div class="faq-a">Not yet. Build projects first using free resources above. Courses fill gaps, they don't build foundations. Portfolio matters more than certificates.</div></div>
+    <div class="section-eyebrow">Common Questions</div>
+    <h2>Frequently Asked</h2>
+
+    <div class="faq-list">
+        <div class="faq-item"><div class="faq-q">Do I need to learn Machine Learning or Math?</div><p class="faq-a">No. AI Engineering uses pre-trained models. You build applications, not models. You need conceptual understanding of embeddings and tokens — not linear algebra proofs.</p></div>
+        <div class="faq-item"><div class="faq-q">Will Python take too long to learn?</div><p class="faq-a">You learned JavaScript. Python is simpler. 1-2 weeks for AI-relevant Python. You're not learning Python for web — just data handling and API calls.</p></div>
+        <div class="faq-item"><div class="faq-q">Is MERN dying?</div><p class="faq-a">No. AI NEEDS web developers. The best AI products have great UIs. React + AI is one of the most powerful combinations in tech right now.</p></div>
+        <div class="faq-item"><div class="faq-q">Am I starting too late?</div><p class="faq-a">The "AI Engineer" role was coined in 2023. The field is 2 years old. You're not late — you're early.</p></div>
+        <div class="faq-item"><div class="faq-q">Should I do a paid course?</div><p class="faq-a">Not yet. Build projects first using free resources above. Courses fill gaps, they don't build foundations. Portfolio matters more than certificates.</p></div>
+    </div>
 </section>
 
 <!-- NEXT STEP -->
 <section id="next-step" class="cta-section">
-    <h2>This week, do <span style="color:var(--coral);">one thing.</span></h2>
+    <div class="section-eyebrow" style="display:block;">Your Day One</div>
+    <h2>This week, do <span class="accent">one thing.</span></h2>
 
-    <div style="margin-top:1.5rem; text-align:left; display:inline-block;">
-        <div class="step-list" style="gap:0.5rem;">
-            <div style="display:flex; gap:12px; align-items:center;"><div class="step-num" style="background:var(--sand); color:var(--charcoal); width:28px; height:28px; font-size:0.75rem;">1</div><span style="font-size:1rem; color:var(--gray);">Install Python</span></div>
-            <div style="display:flex; gap:12px; align-items:center;"><div class="step-num" style="background:var(--sand); color:var(--charcoal); width:28px; height:28px; font-size:0.75rem;">2</div><span style="font-size:1rem; color:var(--gray);">Get a Gemini API key <span style="color:var(--gray); font-size:0.85rem;">(free, no credit card)</span></span></div>
-            <div style="display:flex; gap:12px; align-items:center;"><div class="step-num" style="background:var(--sand); color:var(--charcoal); width:28px; height:28px; font-size:0.75rem;">3</div><span style="font-size:1rem; color:var(--gray);">Build a 10-line terminal chatbot</span></div>
-            <div style="display:flex; gap:12px; align-items:center;"><div class="step-num" style="background:var(--coral); color:white; width:28px; height:28px; font-size:0.75rem;">4</div><span style="font-size:1rem; color:var(--charcoal); font-weight:700;">Share a screenshot on our Discord</span></div>
-        </div>
+    <div class="next-steps">
+        <div class="next-step-item"><div class="next-step-num">01</div><span>Install Python</span></div>
+        <div class="next-step-item"><div class="next-step-num">02</div><span>Get a Gemini API key <span style="color:var(--text-muted); font-size:0.85rem;">(free, no credit card)</span></span></div>
+        <div class="next-step-item"><div class="next-step-num">03</div><span>Build a 10-line terminal chatbot</span></div>
+        <div class="next-step-item primary"><div class="next-step-num">04</div><span>Share a screenshot on our Discord</span></div>
     </div>
 
     <div class="discord-card">
-        <div style="font-size:1.6rem; margin-bottom:6px;">&#128172;</div>
-        <h3 style="font-size:1.1rem; margin-bottom:4px;">Join "Zero Se Production Tak (AI Engineers)" on Discord</h3>
-        <p style="font-size:0.88rem; color:var(--gray); margin:0 0 1rem;">Share your progress, ask doubts, get feedback. Post a screenshot every time you complete a milestone project.</p>
-        <a class="discord-btn" href="https://discord.gg/Y6fPMfmxn">discord.gg/Y6fPMfmxn</a>
+        <div class="discord-card-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <h3>Join "Zero Se Production Tak (AI Engineers)" on Discord</h3>
+        <p>Share your progress, ask doubts, get feedback. Post a screenshot every time you complete a milestone project.</p>
+        <a href="https://discord.gg/Y6fPMfmxn" class="discord-btn">discord.gg/Y6fPMfmxn</a>
     </div>
 
-    <p style="margin-top:1.5rem; color:var(--gray);">That's Day 1. The rest follows naturally.</p>
+    <p style="color:var(--text-muted); margin-top:1.5rem;">That's Day 1. The rest follows naturally.</p>
 
     <div class="footer-author">
-        <h3 style="font-size:1.2rem;">Varun Bhatt</h3>
-        <p style="margin:0;">Senior AI Engineer &middot; Trained 5,000+ Engineers</p>
-        <div style="display:flex; gap:1.5rem; justify-content:center; margin-top:0.8rem;">
-            <a href="https://www.linkedin.com/in/varunbhtt21/" style="color:var(--gray);">LinkedIn: <strong style="color:var(--teal-dark);">Varun Bhatt</strong></a>
-            <a href="https://www.youtube.com/@varunbhatt21" style="color:var(--gray);">YouTube: <strong style="color:var(--coral);">Zero Se Production Tak</strong></a>
-            <a href="https://topmate.io/varun_bhatt21" style="color:var(--gray);">Topmate: <strong style="color:var(--purple);">Book 1-on-1</strong></a>
+        <h4>Varun Bhatt</h4>
+        <p>Senior AI Engineer · Trained 5,000+ Engineers</p>
+        <div class="footer-links">
+            <a href="https://www.linkedin.com/in/varunbhtt21/">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn: <strong>Varun Bhatt</strong>
+            </a>
+            <a href="https://www.youtube.com/@varunbhatt21">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                YouTube: <strong>Zero Se Production Tak</strong>
+            </a>
+            <a href="https://topmate.io/varun_bhatt21">
+                <svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+                Topmate: <strong>Book 1-on-1</strong>
+            </a>
         </div>
     </div>
 </section>
